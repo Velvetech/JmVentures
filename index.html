@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETA Jets – Client Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a1f36;
+  --navy-light: #2d3352;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a8;
+  --gold-dark: #a8883f;
+  --white: #ffffff;
+  --cream: #faf9f7;
+  --surface: #f7f8fa;
+  --border: #e5e7eb;
+  --border-light: #f0f0f0;
+  --text: #1a1f36;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --info: #3b82f6;
+  --info-bg: #eff6ff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --radius-sm: 6px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px;
+  --sidebar-width: 260px; --topbar-height: 64px; --transition: 0.2s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); background: var(--surface); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; line-height: 1.3; }
+h1 { font-size: 1.75rem; } h2 { font-size: 1.375rem; } h3 { font-size: 1.125rem; }
+a { color: var(--gold-dark); text-decoration: none; } a:hover { text-decoration: underline; }
+input, select, textarea, button { font-family: inherit; font-size: inherit; }
+.hidden { display: none !important; }
+.flex { display: flex; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .justify-between { justify-content: space-between; }
+.gap-xs { gap: 6px; } .gap-sm { gap: 8px; } .gap-md { gap: 16px; } .gap-lg { gap: 24px; }
+.text-sm { font-size: 0.875rem; } .text-xs { font-size: 0.75rem; } .text-muted { color: var(--text-secondary); } .text-gold { color: var(--gold-dark); }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; }
+.mt-sm { margin-top: 8px; } .mt-md { margin-top: 16px; } .mt-lg { margin-top: 24px; }
+.mb-sm { margin-bottom: 8px; } .mb-md { margin-bottom: 16px; } .mb-lg { margin-bottom: 24px; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius); font-weight: 500; font-size: 0.875rem; cursor: pointer; border: none; transition: all var(--transition); white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); } .btn:active { transform: translateY(0); }
+.btn-primary { background: var(--navy); color: var(--white); } .btn-primary:hover { background: var(--navy-light); }
+.btn-gold { background: var(--gold); color: var(--navy); font-weight: 600; } .btn-gold:hover { background: var(--gold-dark); color: var(--white); }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); } .btn-outline:hover { border-color: var(--navy); background: var(--surface); }
+.btn-ghost { background: transparent; color: var(--text-secondary); padding: 8px 12px; } .btn-ghost:hover { background: var(--surface); color: var(--text); }
+.btn-danger { background: var(--danger); color: var(--white); } .btn-danger:hover { background: #dc2626; }
+.btn-sm { padding: 6px 14px; font-size: 0.8125rem; } .btn-lg { padding: 14px 28px; font-size: 1rem; } .btn-block { width: 100%; justify-content: center; }
+.btn-icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: transparent; border: none; cursor: pointer; position: relative; color: var(--text-secondary); transition: all var(--transition); }
+.btn-icon:hover { background: var(--surface); color: var(--text); }
+
+/* FORMS */
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; }
+.form-input, .form-select, .form-textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--white); color: var(--text); transition: border-color var(--transition), box-shadow var(--transition); font-size: 0.9375rem; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,169,110,0.15); }
+.form-input::placeholder { color: var(--text-muted); }
+.form-textarea { min-height: 100px; resize: vertical; } .form-select { cursor: pointer; }
+.form-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.checkbox-label, .radio-label { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; cursor: pointer; padding: 8px 0; }
+.checkbox-label input, .radio-label input { margin-top: 2px; accent-color: var(--gold); width: 18px; height: 18px; }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-neutral { background: var(--surface); color: var(--text-secondary); }
+.badge-gold { background: rgba(201,169,110,0.15); color: var(--gold-dark); }
+
+/* CARDS */
+.card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border-light); padding: 24px; transition: box-shadow var(--transition); }
+.card:hover { box-shadow: var(--shadow-md); }
+.card-flat { box-shadow: none; } .card-flat:hover { box-shadow: none; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.card-title { font-family: 'Inter', sans-serif; font-size: 0.9375rem; font-weight: 600; }
+
+/* LOGIN */
+#loginView { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--navy) 0%, #0f1324 50%, var(--navy-light) 100%); padding: 20px; }
+.login-card { background: var(--white); border-radius: var(--radius-xl); padding: 48px 40px; width: 100%; max-width: 420px; box-shadow: var(--shadow-xl); }
+.login-logo { text-align: center; margin-bottom: 32px; }
+.login-logo h1 { font-family: 'Inter', sans-serif; font-size: 1.5rem; color: var(--navy); margin-top: 8px; }
+.login-logo .logo-icon { width: 56px; height: 56px; background: var(--navy); border-radius: var(--radius-lg); display: inline-flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5rem; font-weight: 700; }
+.login-divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; color: var(--text-muted); font-size: 0.8125rem; }
+.login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.login-tabs { display: flex; gap: 0; margin-bottom: 24px; border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.login-tab { flex: 1; padding: 10px; text-align: center; font-size: 0.875rem; font-weight: 500; cursor: pointer; background: var(--white); color: var(--text-secondary); transition: all var(--transition); border: none; }
+.login-tab.active { background: var(--navy); color: var(--white); }
+
+/* APP SHELL */
+#appShell { display: none; min-height: 100vh; }
+#appShell.active { display: block; }
+.sidebar { width: var(--sidebar-width); background: var(--navy); color: var(--white); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; transition: transform 0.3s ease; }
+.sidebar-logo { padding: 20px 24px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sidebar-logo .logo-mark { width: 36px; height: 36px; background: var(--gold); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--navy); font-weight: 700; font-size: 0.75rem; }
+.sidebar-logo span { font-family: 'Inter', sans-serif; font-size: 1.0625rem; font-weight: 600; }
+.sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+.sidebar-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 12px 16px; }
+.sidebar-section-label { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.3); padding: 8px 16px 4px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: var(--radius); color: rgba(255,255,255,0.6); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all var(--transition); margin-bottom: 2px; }
+.nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.9); }
+.nav-item.active { background: rgba(201,169,110,0.15); color: var(--gold); }
+.nav-item .nav-icon { width: 20px; text-align: center; font-size: 1rem; }
+.nav-item .nav-badge { margin-left: auto; background: var(--danger); color: var(--white); font-size: 0.6875rem; padding: 2px 7px; border-radius: 100px; font-weight: 600; }
+.sidebar-footer { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+.topbar { position: fixed; top: 0; left: var(--sidebar-width); right: 0; height: var(--topbar-height); background: var(--white); border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; z-index: 90; }
+.topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; overflow: hidden; }
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: 8px; }
+.topbar .btn-gold { border-radius: 100px; padding: 9px 22px; }
+.topbar .broker-btn { font-size: 0.8125rem; color: var(--text-secondary); } .topbar .broker-btn:hover { color: var(--gold-dark); }
+.notification-bell { position: relative; }
+.notification-bell .bell-badge { position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; background: var(--danger); border-radius: 50%; color: var(--white); font-size: 0.625rem; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid var(--white); }
+.avatar-btn { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px 8px 4px 4px; border-radius: 100px; transition: background var(--transition); }
+.avatar-btn:hover { background: var(--surface); }
+.avatar-circle { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 600; font-size: 0.8125rem; }
+.avatar-name { font-size: 0.8125rem; font-weight: 500; }
+.avatar-dropdown { position: absolute; top: calc(100% + 8px); right: 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 1px solid var(--border-light); min-width: 200px; overflow: hidden; z-index: 200; display: none; }
+.avatar-dropdown.show { display: block; }
+.avatar-dropdown-item { padding: 12px 20px; font-size: 0.875rem; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text); transition: background var(--transition); }
+.avatar-dropdown-item:hover { background: var(--surface); } .avatar-dropdown-item.danger { color: var(--danger); }
+.main-content { margin-left: var(--sidebar-width); margin-top: var(--topbar-height); padding: 32px; min-height: calc(100vh - var(--topbar-height)); }
+.page-header { margin-bottom: 28px; } .page-header h1 { margin-bottom: 4px; } .page-header p { color: var(--text-secondary); font-size: 0.9375rem; }
+
+/* DASHBOARD */
+.welcome-section { margin-bottom: 28px; } .welcome-section h1 { font-size: 1.625rem; margin-bottom: 4px; } .welcome-section p { color: var(--text-secondary); }
+.quick-actions { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 28px; }
+.dash-tile { padding: 20px; }
+.dash-tile .tile-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 8px; }
+.dash-tile .tile-value { font-family: 'Inter', sans-serif; font-size: 1.375rem; font-weight: 600; margin-bottom: 4px; }
+.dash-tile .tile-sub { font-size: 0.8125rem; color: var(--text-secondary); }
+.dash-tile .tile-action { margin-top: 12px; }
+.activity-feed { max-width: 700px; }
+.activity-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border-light); font-size: 0.875rem; }
+.activity-item:last-child { border-bottom: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 7px; flex-shrink: 0; }
+.activity-time { color: var(--text-muted); font-size: 0.75rem; margin-top: 2px; }
+
+/* WIZARD */
+.wizard-container { max-width: 780px; margin: 0 auto; }
+.wizard-progress { display: flex; align-items: center; margin-bottom: 36px; position: relative; padding: 0 8px; }
+.wizard-step { display: flex; align-items: center; gap: 10px; flex: 1; position: relative; z-index: 1; font-size: 0.8125rem; color: var(--text-muted); font-weight: 500; }
+.wizard-step .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8125rem; transition: all 0.3s ease; }
+.wizard-step.active .step-num { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.wizard-step.completed .step-num { background: var(--success); border-color: var(--success); color: var(--white); }
+.wizard-step.active { color: var(--text); } .wizard-step.completed { color: var(--success); }
+.wizard-step-line { flex: 1; height: 2px; background: var(--border); margin: 0 8px; transition: background 0.3s ease; }
+.wizard-step-line.completed { background: var(--success); }
+.wizard-autosave { text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
+.wizard-autosave .save-dot { color: var(--success); }
+.wizard-card { padding: 32px; } .wizard-card h2 { margin-bottom: 24px; }
+.wizard-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-light); }
+.leg-section { background: var(--surface); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; border: 1px solid var(--border-light); }
+.leg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.leg-header h3 { font-family: 'Inter', sans-serif; font-size: 0.9375rem; }
+.chip-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 7px 16px; border-radius: 100px; border: 1.5px solid var(--border); font-size: 0.8125rem; cursor: pointer; transition: all var(--transition); font-weight: 500; background: var(--white); }
+.chip:hover { border-color: var(--gold); }
+.chip.selected { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
+.passenger-card-select { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all var(--transition); background: var(--white); }
+.passenger-card-select:hover { border-color: var(--gold); }
+.passenger-card-select.selected { border-color: var(--gold); background: rgba(201,169,110,0.06); }
+.passenger-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8125rem; color: var(--text-secondary); }
+.passenger-card-select.selected .passenger-avatar { background: var(--gold); color: var(--white); }
+.payment-option { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all var(--transition); margin-bottom: 12px; background: var(--white); }
+.payment-option:hover { border-color: var(--gold); }
+.payment-option.selected { border-color: var(--gold); background: rgba(201,169,110,0.06); }
+.payment-option input[type="radio"] { accent-color: var(--gold); margin-top: 2px; width: 18px; height: 18px; }
+.payment-option-content h4 { font-family: 'Inter', sans-serif; font-size: 0.9375rem; font-weight: 600; }
+.payment-option-content p { font-size: 0.8125rem; color: var(--text-secondary); margin-top: 2px; }
+.review-section { padding: 20px; border: 1px solid var(--border-light); border-radius: var(--radius); margin-bottom: 16px; }
+.review-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.review-section-header h3 { font-family: 'Inter', sans-serif; font-size: 0.9375rem; font-weight: 600; }
+.review-row { display: flex; justify-content: space-between; font-size: 0.875rem; padding: 6px 0; }
+.review-row .label { color: var(--text-secondary); }
+
+/* TRIP SUMMARY BAR (U-7) */
+.trip-summary-bar { display: flex; align-items: center; gap: 16px; background: var(--navy); color: var(--white); border-radius: var(--radius-lg); padding: 16px 24px; margin-bottom: 24px; }
+.trip-summary-bar .tsb-img { width: 72px; height: 52px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; overflow: hidden; }
+.trip-summary-bar .tsb-img img { width: 100%; height: 100%; object-fit: cover; }
+.trip-summary-bar .tsb-info { flex: 1; min-width: 0; }
+.trip-summary-bar .tsb-route { font-weight: 600; font-size: 0.9375rem; }
+.trip-summary-bar .tsb-detail { font-size: 0.75rem; opacity: 0.7; }
+.trip-summary-bar .tsb-price { font-family: 'Inter', sans-serif; font-size: 1.25rem; font-weight: 600; color: var(--gold-light); flex-shrink: 0; }
+
+/* ROUTE MAP (U-2) */
+.route-map { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border-light); padding: 24px; margin-bottom: 24px; position: relative; overflow: hidden; height: 160px; }
+.route-map svg { width: 100%; height: 100%; }
+
+/* OPERATOR BRANDING (U-10) */
+.operator-info { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--surface); border-radius: var(--radius); margin-bottom: 24px; border: 1px solid var(--border-light); }
+.operator-logo { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: var(--navy); }
+.operator-details { font-size: 0.8125rem; }
+.operator-details .op-name { font-weight: 600; font-size: 0.9375rem; }
+.operator-details .op-meta { color: var(--text-secondary); }
+
+/* QUOTE VIEW */
+.quote-header-bar { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.quote-route { font-family: 'Inter', sans-serif; font-size: 1.375rem; }
+.quote-route .route-arrow { color: var(--gold); margin: 0 8px; }
+.expiry-banner { background: var(--warning-bg); border: 1px solid rgba(245,158,11,0.3); border-radius: var(--radius); padding: 12px 20px; display: flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 500; margin-bottom: 24px; }
+.expiry-banner .timer { font-weight: 700; color: var(--warning); }
+.aircraft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.aircraft-card { padding: 0; overflow: hidden; cursor: pointer; }
+.aircraft-card:hover { box-shadow: var(--shadow-lg); }
+.aircraft-card.selected-aircraft { border: 2px solid var(--gold); }
+.aircraft-img { width: 100%; height: 200px; background: linear-gradient(135deg, #e8e0d4 0%, #d4cdc0 100%); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 3rem; overflow: hidden; position: relative; }
+.aircraft-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.aircraft-card:hover .aircraft-img img { transform: scale(1.05); }
+.aircraft-body { padding: 20px; }
+.aircraft-body h3 { font-family: 'Inter', sans-serif; font-size: 1.0625rem; font-weight: 600; margin-bottom: 4px; }
+.aircraft-operator { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px; }
+.aircraft-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.spec-item { font-size: 0.8125rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.aircraft-amenities { display: flex; gap: 12px; margin-bottom: 16px; }
+.amenity { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+.aircraft-price { font-family: 'Inter', sans-serif; font-size: 1.25rem; font-weight: 600; padding-top: 16px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+.price-drawer { background: var(--surface); border-radius: var(--radius); margin-bottom: 24px; overflow: hidden; }
+.price-drawer-toggle { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 0.9375rem; }
+.price-drawer-content { padding: 0 20px 20px; display: none; }
+.price-drawer.open .price-drawer-content { display: block; }
+.price-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.875rem; }
+.price-row.total { font-weight: 600; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+.price-note { font-size: 0.75rem; color: var(--text-muted); padding-top: 8px; font-style: italic; }
+.quote-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* CONFIRM & BOOK (B-1 streamlined) */
+.confirm-book-container { max-width: 780px; margin: 0 auto; }
+
+/* PAYMENT */
+.payment-schedule-card { background: var(--surface); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+.schedule-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+.schedule-row + .schedule-row { border-top: 1px solid var(--border-light); }
+.wire-instructions { background: var(--surface); border-radius: var(--radius); padding: 20px; font-size: 0.875rem; margin-top: 16px; }
+.wire-row { display: flex; justify-content: space-between; padding: 8px 0; } .wire-row .label { color: var(--text-secondary); }
+.copy-btn { color: var(--gold-dark); cursor: pointer; font-weight: 500; } .copy-btn:hover { text-decoration: underline; }
+.card-hold-section { margin-top: 20px; padding: 20px; background: var(--warning-bg); border-radius: var(--radius); border: 1px solid rgba(245,158,11,0.2); }
+
+/* SIGNATURE PAD (U-8) */
+.signature-pad-wrap { margin-top: 8px; }
+.signature-pad { border: 2px solid var(--navy); border-radius: var(--radius); cursor: crosshair; background: var(--white); display: block; width: 100%; max-width: 400px; height: 120px; touch-action: none; }
+.signature-pad:hover { border-color: var(--gold); }
+.sig-actions { margin-top: 6px; }
+
+/* CONTRACT */
+.contract-viewer { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; min-height: 300px; margin-bottom: 24px; max-height: 400px; overflow-y: auto; font-size: 0.9375rem; line-height: 1.8; color: var(--text-secondary); }
+
+/* FINANCING FLOW (F-1 to F-10) */
+.financing-redirect { text-align: center; max-width: 520px; margin: 40px auto; }
+.financing-redirect .fin-icon { width: 80px; height: 80px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 24px; }
+.financing-edu { padding: 20px; background: var(--info-bg); border: 1px solid rgba(59,130,246,0.2); border-radius: var(--radius); margin-top: 16px; }
+.fin-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 36px 20px; text-align: center; cursor: pointer; transition: all var(--transition); }
+.fin-dropzone:hover { border-color: var(--gold); background: rgba(201,169,110,0.04); }
+.fin-dropzone.uploaded { border-color: var(--success); border-style: solid; background: var(--success-bg); }
+.financing-edu h4 { font-family: 'Inter', sans-serif; font-size: 0.9375rem; color: var(--info); margin-bottom: 8px; }
+.financing-edu p { font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 4px; }
+
+/* TRIP MANAGEMENT */
+.trip-brief { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.brief-details .detail-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 0.875rem; }
+.detail-row .detail-label { color: var(--text-secondary); min-width: 140px; }
+.trip-checklist .checklist-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 0.875rem; }
+.checklist-icon { font-size: 1rem; } .checklist-icon.done { color: var(--success); } .checklist-icon.pending { color: var(--warning); }
+.trip-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.boarding-card { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: var(--white); border-radius: var(--radius-lg); padding: 20px; margin-top: 16px; }
+.boarding-card .bc-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.6; margin-bottom: 2px; }
+.boarding-card .bc-value { font-size: 0.9375rem; font-weight: 500; }
+
+/* PASSENGERS */
+.passenger-list { max-width: 800px; }
+.passenger-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); margin-bottom: 8px; transition: box-shadow var(--transition); }
+.passenger-row:hover { box-shadow: var(--shadow); }
+.passenger-info { display: flex; align-items: center; gap: 14px; }
+.passenger-actions { display: flex; gap: 8px; }
+
+/* DOCUMENTS */
+.tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+.tab-btn { padding: 10px 18px; font-size: 0.875rem; font-weight: 500; background: none; border: none; cursor: pointer; color: var(--text-secondary); border-bottom: 2px solid transparent; transition: all var(--transition); margin-bottom: -1px; }
+.tab-btn:hover { color: var(--text); } .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+.doc-table { width: 100%; border-collapse: collapse; }
+.doc-table th { text-align: left; padding: 12px 16px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+.doc-table td { padding: 14px 16px; border-bottom: 1px solid var(--border-light); font-size: 0.875rem; }
+.doc-table tr:hover td { background: var(--surface); }
+
+/* PAYMENTS */
+.balance-card { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: var(--white); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 24px; }
+.balance-label { font-size: 0.8125rem; opacity: 0.7; margin-bottom: 4px; }
+.balance-amount { font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 600; }
+.ledger-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.ledger-table th { text-align: left; padding: 10px 14px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; border-bottom: 2px solid var(--border); }
+.ledger-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); }
+.credit { color: var(--success); font-weight: 500; } .debit { color: var(--text); font-weight: 500; }
+
+/* PROFILE */
+.profile-sections { max-width: 680px; }
+.profile-section { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border-light); }
+.profile-section:last-child { border-bottom: none; } .profile-section h3 { margin-bottom: 20px; }
+.toggle-switch { position: relative; width: 48px; height: 26px; display: inline-block; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--border); border-radius: 26px; transition: 0.3s; }
+.toggle-slider::before { content: ''; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: var(--white); border-radius: 50%; transition: 0.3s; }
+.toggle-switch input:checked + .toggle-slider { background: var(--gold); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
+
+/* BROKER ADMIN (A-1 to A-8) */
+.broker-lead-card { padding: 16px 20px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+.broker-lead-card:hover { box-shadow: var(--shadow-lg); }
+.lead-client { font-weight: 600; font-size: 0.9375rem; }
+.lead-route { font-size: 0.8125rem; color: var(--text-secondary); }
+.lead-time { font-size: 0.75rem; color: var(--text-muted); }
+.broker-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.stat-card { padding: 16px; text-align: center; }
+.stat-card .stat-num { font-family: 'Inter', sans-serif; font-size: 1.75rem; font-weight: 600; }
+.stat-card .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.pricing-form-section { background: var(--surface); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+
+/* MODALS */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); }
+.modal-overlay.show { display: flex; }
+.modal { background: var(--white); border-radius: var(--radius-xl); padding: 32px; width: 90%; max-width: 520px; box-shadow: var(--shadow-xl); max-height: 90vh; overflow-y: auto; }
+.modal-lg { max-width: 720px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.modal-header h2 { margin-bottom: 0; }
+.modal-close { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.125rem; color: var(--text-secondary); transition: all var(--transition); }
+.modal-close:hover { background: var(--border); color: var(--text); }
+.modal-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+/* NOTIFICATIONS */
+.notif-panel { position: fixed; top: var(--topbar-height); right: 0; width: 380px; background: var(--white); box-shadow: var(--shadow-xl); border-left: 1px solid var(--border-light); height: calc(100vh - var(--topbar-height)); z-index: 200; transform: translateX(100%); transition: transform 0.3s ease; overflow-y: auto; }
+.notif-panel.open { transform: translateX(0); }
+.notif-header { padding: 20px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+.notif-header h3 { font-family: 'Inter', sans-serif; }
+.notif-item { padding: 16px 24px; border-bottom: 1px solid var(--border-light); cursor: pointer; transition: background var(--transition); }
+.notif-item:hover { background: var(--surface); }
+.notif-item.unread { border-left: 3px solid var(--gold); }
+.notif-item .notif-title { font-size: 0.875rem; font-weight: 500; margin-bottom: 2px; }
+.notif-item .notif-desc { font-size: 0.8125rem; color: var(--text-secondary); }
+.notif-item .notif-time { font-size: 0.6875rem; color: var(--text-muted); margin-top: 4px; }
+
+/* SUCCESS */
+.success-view { text-align: center; max-width: 560px; margin: 60px auto; }
+.success-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: inline-flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 24px; }
+.success-view h1 { margin-bottom: 12px; } .success-view p { color: var(--text-secondary); margin-bottom: 16px; }
+.success-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.confirmation-delivery { display: inline-block; padding: 12px 24px; background: var(--surface); border-radius: var(--radius); font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 24px; }
+
+/* MISC */
+.empty-state { text-align: center; padding: 60px 24px; color: var(--text-secondary); }
+.empty-icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.4; }
+.toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: var(--navy); color: var(--white); padding: 14px 20px; border-radius: var(--radius); font-size: 0.875rem; box-shadow: var(--shadow-lg); animation: slideInRight 0.3s ease; display: flex; align-items: center; gap: 10px; }
+.toast.success { border-left: 4px solid var(--success); } .toast.warning { border-left: 4px solid var(--warning); } .toast.error { border-left: 4px solid var(--danger); }
+@keyframes slideInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* CONSUMER REGISTRATION */
+.reg-container { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; background: linear-gradient(135deg, var(--navy) 0%, #0f1324 50%, var(--navy-light) 100%); padding: 40px 20px; }
+.reg-inner { width: 100%; max-width: 600px; }
+.reg-logo { text-align: center; margin-bottom: 32px; color: var(--white); }
+.reg-logo h1 { font-family: 'Inter', sans-serif; font-size: 1.5rem; color: var(--white); margin-top: 8px; }
+.reg-logo p { color: rgba(255,255,255,0.5); font-size: 0.875rem; }
+.reg-progress { display: flex; align-items: center; margin-bottom: 28px; padding: 0 4px; }
+.reg-step { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: rgba(255,255,255,0.4); font-weight: 500; white-space: nowrap; }
+.reg-step .step-dot { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.75rem; color: rgba(255,255,255,0.4); transition: all 0.3s ease; flex-shrink: 0; }
+.reg-step.active .step-dot { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.reg-step.completed .step-dot { background: var(--success); border-color: var(--success); color: var(--white); }
+.reg-step.active { color: var(--white); }
+.reg-step.completed { color: var(--success); }
+.reg-step-line { flex: 1; height: 2px; background: rgba(255,255,255,0.15); margin: 0 6px; min-width: 12px; }
+.reg-step-line.completed { background: var(--success); }
+.otp-inputs { display: flex; gap: 10px; justify-content: center; margin: 24px 0; }
+.otp-input { width: 48px; height: 56px; text-align: center; font-size: 1.5rem; font-weight: 600; border: 2px solid var(--border); border-radius: var(--radius); background: var(--white); color: var(--text); transition: border-color 0.2s; }
+.otp-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,169,110,0.15); }
+.alex-progress { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin: 24px 0 16px; overflow: hidden; }
+.alex-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--success)); border-radius: 3px; transition: width 0.5s linear; width: 0%; }
+.plaid-widget { border: 2px dashed var(--border); border-radius: var(--radius-lg); padding: 40px; text-align: center; background: var(--surface); margin: 16px 0; }
+.plaid-connected { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--success-bg); border: 1px solid rgba(16,185,129,0.2); border-radius: var(--radius); margin-top: 12px; font-size: 0.875rem; }
+.kyc-status-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-light); font-size: 0.875rem; }
+.kyc-status-item:last-child { border-bottom: none; }
+
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.compare-table th { text-align: left; padding: 10px 12px; background: var(--surface); font-weight: 500; }
+.compare-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); }
+.trip-list-card { display: flex; align-items: center; justify-content: space-between; padding: 20px; margin-bottom: 10px; cursor: pointer; }
+.trip-list-card:hover { box-shadow: var(--shadow-lg); }
+.trip-route { font-weight: 600; font-size: 1rem; margin-bottom: 2px; }
+.trip-date { font-size: 0.8125rem; color: var(--text-secondary); }
+.catering-form .meal-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.meal-card { padding: 16px; border: 1.5px solid var(--border); border-radius: var(--radius); text-align: center; cursor: pointer; transition: all var(--transition); }
+.meal-card:hover { border-color: var(--gold); }
+.meal-card.selected { border-color: var(--gold); background: rgba(201,169,110,0.06); }
+.meal-card .meal-icon { font-size: 1.5rem; margin-bottom: 6px; }
+.meal-card .meal-label { font-size: 0.8125rem; font-weight: 500; }
+
+/* RESPONSIVE */
+.mobile-menu-btn { display: none; }
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 99; }
+  .sidebar-backdrop.visible { display: block; }
+  .topbar { left: 0; padding: 0 10px; }
+  .topbar-left { gap: 4px; } .topbar-right { gap: 2px; }
+  .topbar .broker-btn { display: none; }
+  .topbar .btn-gold { padding: 6px 12px; font-size: 0.75rem; }
+  .avatar-name { display: none; } .avatar-btn { padding: 4px; }
+  .main-content { margin-left: 0; padding: 20px 16px; overflow-x: hidden; }
+  .mobile-menu-btn { display: inline-flex; }
+  .page-header { flex-wrap: wrap; gap: 8px; } .page-header.flex { flex-wrap: wrap; }
+  .form-row { grid-template-columns: 1fr; }
+  .trip-brief { grid-template-columns: 1fr; }
+  .aircraft-grid { grid-template-columns: 1fr; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .broker-stats { grid-template-columns: 1fr 1fr; }
+  .notif-panel { width: 100%; }
+  .passenger-row { flex-wrap: wrap; gap: 10px; }
+  .passenger-actions { width: 100%; justify-content: flex-end; }
+  .quote-actions, .quick-actions, .trip-actions, .success-actions { flex-direction: column; }
+  .quick-actions .btn, .trip-actions .btn { width: 100%; justify-content: center; }
+  .trip-summary-bar { flex-wrap: wrap; }
+}
+.notif-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 199; }
+.notif-backdrop.visible { display: block; }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; } ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginView">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">ETA</div>
+      <h1>ETA Jets</h1>
+      <p class="text-sm text-muted">Private Aviation Portal</p>
+    </div>
+    <div class="login-tabs mb-md">
+      <button class="login-tab active" onclick="switchLoginTab(this, 'client')">Client Login</button>
+      <button class="login-tab" onclick="switchLoginTab(this, 'broker')">Broker Login</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" id="loginEmail" placeholder="james@example.com" value="james@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" placeholder="••••••••" value="password123">
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="doLogin()">Sign In</button>
+    <div class="login-divider">or</div>
+    <button class="btn btn-outline btn-block" onclick="doLogin()">✉ Sign in with Magic Link</button>
+    <p class="text-sm text-muted mt-md" style="text-align:center;">
+      <a href="#" onclick="doLogin(); return false;">Guest? Open your quote link</a>
+    </p>
+    <div class="login-divider">Consumer Invitation</div>
+    <button class="btn btn-outline btn-block" onclick="openInvitationFlow()">✉ Open Invitation Link</button>
+    <p class="text-sm text-muted mt-sm" style="text-align:center;">
+      <a href="#" onclick="showAlreadyRegistered(); return false;">Test: Already registered user</a>
+    </p>
+  </div>
+</div>
+
+<!-- ALREADY REGISTERED VIEW -->
+<div id="alreadyRegisteredView" class="hidden" style="min-height: 100vh; display: none; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--navy) 0%, #0f1324 50%, var(--navy-light) 100%); padding: 20px;">
+  <div class="login-card" style="text-align: center;">
+    <div class="login-logo">
+      <div class="logo-icon">ETA</div>
+      <h1>ETA Jets</h1>
+    </div>
+    <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--info-bg); color: var(--info); display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 20px;">ℹ</div>
+    <h2 style="font-size: 1.25rem; margin-bottom: 12px;">Already Registered</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 24px;">You are already registered in Flex Advance. Please <a href="#" onclick="showLoginFromRegistered(); return false;" style="color: var(--gold-dark); font-weight: 600;">log in</a> to continue.</p>
+    <button class="btn btn-primary btn-block" onclick="showLoginFromRegistered()">Go to Login</button>
+  </div>
+</div>
+
+<!-- CONSUMER REGISTRATION VIEW -->
+<div id="consumerRegistrationView" style="display: none;">
+  <div class="reg-container">
+    <div class="reg-inner">
+      <div class="reg-logo">
+        <div class="logo-icon" style="margin: 0 auto;">ETA</div>
+        <h1>ETA Jets</h1>
+        <p>Complete your registration</p>
+      </div>
+
+      <!-- Alex Processing (shown first, auto-hides after ~10s) -->
+      <div id="alexProcessing">
+        <div class="card" style="text-align: center; padding: 48px 32px;">
+          <div style="font-size: 3rem; margin-bottom: 20px; animation: pulse 2s infinite;">⏳</div>
+          <h2 style="margin-bottom: 12px;">Verifying Your Invitation</h2>
+          <p class="text-muted" style="margin-bottom: 8px;">Checking your approval status with Alex. This may take a moment.</p>
+          <div class="alex-progress"><div class="alex-progress-fill" id="alexProgressFill"></div></div>
+          <div id="alexStatusSteps" style="text-align: left; max-width: 320px; margin: 0 auto;">
+            <div class="flex items-center gap-md mb-sm"><span class="badge badge-success">✓</span><span class="text-sm">Application received</span></div>
+            <div class="flex items-center gap-md mb-sm"><span class="badge badge-warning" id="alexReviewBadge">⏳</span><span class="text-sm" id="alexReviewText">Under review...</span></div>
+            <div class="flex items-center gap-md"><span class="badge badge-neutral" id="alexDecisionBadge">—</span><span class="text-sm" id="alexDecisionText">Awaiting decision</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alex Approved (shown briefly before registration) -->
+      <div id="alexApprovedMsg" class="hidden">
+        <div class="card" style="text-align: center; padding: 48px 32px;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 20px;">✓</div>
+          <h2 style="margin-bottom: 12px;">Approved!</h2>
+          <p class="text-muted">Your application has been approved. An invitation link has been sent to your email.</p>
+          <p class="text-sm text-muted mt-md">Redirecting to registration form...</p>
+        </div>
+      </div>
+
+      <!-- Registration Form (shown after Alex approval) -->
+      <div id="registrationForm" class="hidden">
+        <div class="reg-progress">
+          <div class="reg-step active" data-rstep="1"><span class="step-dot">1</span> Personal Info</div>
+          <div class="reg-step-line"></div>
+          <div class="reg-step" data-rstep="2"><span class="step-dot">2</span> Offer Info</div>
+          <div class="reg-step-line"></div>
+          <div class="reg-step" data-rstep="3"><span class="step-dot">3</span> KYC</div>
+          <div class="reg-step-line"></div>
+          <div class="reg-step" data-rstep="4"><span class="step-dot">4</span> Verify</div>
+        </div>
+
+        <!-- Step 1: Personal Info (pre-filled from admin) -->
+        <div id="regStep1" class="card">
+          <h2 style="margin-bottom: 8px;">Personal Information</h2>
+          <p class="text-sm text-muted mb-lg">Your information has been pre-filled from your invitation. Please verify and update if needed.</p>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name *</label><input type="text" class="form-input" value="James"></div>
+            <div class="form-group"><label class="form-label">Last Name *</label><input type="text" class="form-input" value="Williams"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" value="james@example.com" readonly style="background: var(--surface); color: var(--text-muted);"></div>
+            <div class="form-group"><label class="form-label">Mobile *</label><input type="tel" class="form-input" value="+1 (212) 555-0184"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Address *</label><input type="text" class="form-input" value="123 Park Avenue"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">City *</label><input type="text" class="form-input" value="New York"></div>
+            <div class="form-group"><label class="form-label">State *</label>
+              <select class="form-select"><option selected>New York</option><option>California</option><option>Florida</option><option>Texas</option><option>New Jersey</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">ZIP Code *</label><input type="text" class="form-input" value="10022" style="max-width: 160px;"></div>
+            <div class="form-group"><label class="form-label">Date of Birth *</label><input type="date" class="form-input" value="1978-06-15"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Create Password *</label><input type="password" class="form-input" placeholder="Choose a secure password"></div>
+            <div class="form-group"><label class="form-label">Confirm Password *</label><input type="password" class="form-input" placeholder="Confirm your password"></div>
+          </div>
+          <div class="wizard-footer" style="border-top: none; padding-top: 16px;">
+            <span></span>
+            <button class="btn btn-gold btn-lg" onclick="regStepNext(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Offer Information -->
+        <div id="regStep2" class="card hidden">
+          <h2 style="margin-bottom: 8px;">Your Financing Offer</h2>
+          <p class="text-sm text-muted mb-lg">Based on your pre-qualification, here are the details of your financing facility.</p>
+          <div style="background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: var(--white); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 20px;">
+            <div style="font-size: 0.8125rem; opacity: 0.7; margin-bottom: 4px;">Pre-Qualified Amount</div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 600; margin-bottom: 16px;">$250,000.00</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 0.875rem;">
+              <div><div style="opacity: 0.6; font-size: 0.75rem;">APR</div><div style="font-weight: 600;">8.9%</div></div>
+              <div><div style="opacity: 0.6; font-size: 0.75rem;">Term</div><div style="font-weight: 600;">12-month revolving</div></div>
+              <div><div style="opacity: 0.6; font-size: 0.75rem;">Est. Monthly Payment</div><div style="font-weight: 600;">~$4,167</div></div>
+              <div><div style="opacity: 0.6; font-size: 0.75rem;">Account Type</div><div style="font-weight: 600;">Consumer</div></div>
+            </div>
+          </div>
+          <div class="financing-edu" style="margin-top: 0;">
+            <h4>How Financing Works</h4>
+            <p>• Request funds for any flight booked through ETA Jets</p>
+            <p>• Funds are disbursed directly to cover your charter costs</p>
+            <p>• Flexible repayment on a revolving credit line</p>
+            <p>• No prepayment penalties</p>
+          </div>
+          <div class="wizard-footer" style="border-top: none; padding-top: 16px;">
+            <button class="btn btn-ghost" onclick="regStepNext(1)">← Back</button>
+            <button class="btn btn-gold btn-lg" onclick="regStepNext(3)">Continue to Verification →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: KYC Verification via Plaid -->
+        <div id="regStep3" class="card hidden">
+          <h2 style="margin-bottom: 8px;">Identity & Bank Verification</h2>
+          <p class="text-sm text-muted mb-lg">Complete KYC verification via Plaid to verify your identity and connect your bank account.</p>
+          <div class="plaid-widget" id="plaidWidget">
+            <div style="font-size: 2.5rem; margin-bottom: 12px;">🏦</div>
+            <h3 style="font-family: 'Inter', sans-serif; font-size: 1rem; margin-bottom: 8px;">Connect with Plaid</h3>
+            <p class="text-sm text-muted mb-md">Securely verify your identity and link your bank account.</p>
+            <button class="btn btn-primary" onclick="simulatePlaidConnect()">Connect Bank Account</button>
+          </div>
+          <div id="plaidConnected" class="hidden">
+            <div class="plaid-connected">
+              <span style="color: var(--success); font-size: 1.25rem;">✓</span>
+              <div><div class="font-medium">Chase Checking ****1234</div><div class="text-xs text-muted">Connected successfully</div></div>
+            </div>
+            <div class="card card-flat mt-md" style="background: var(--surface); padding: 16px;">
+              <div class="card-title mb-md" style="font-size: 0.875rem;">Verification Status</div>
+              <div class="kyc-status-item"><span style="color: var(--success);">✓</span> Identity verified</div>
+              <div class="kyc-status-item"><span style="color: var(--success);">✓</span> Bank account linked</div>
+              <div class="kyc-status-item"><span style="color: var(--success);">✓</span> Account ownership confirmed</div>
+            </div>
+          </div>
+          <div class="wizard-footer" style="border-top: none; padding-top: 16px;">
+            <button class="btn btn-ghost" onclick="regStepNext(2)">← Back</button>
+            <button class="btn btn-gold btn-lg" id="regStep3Btn" onclick="regStepNext(4)" disabled style="opacity: 0.5;">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: OTP Verification -->
+        <div id="regStep4" class="card hidden">
+          <div style="text-align: center;">
+            <h2 style="margin-bottom: 8px;">Verify Your Phone</h2>
+            <p class="text-sm text-muted mb-lg">We've sent a 6-digit verification code to<br><strong>+1 (212) 555-0184</strong></p>
+            <div class="otp-inputs">
+              <input type="text" class="otp-input" maxlength="1" oninput="otpInputHandler(this, 0)" id="otp0" value="8">
+              <input type="text" class="otp-input" maxlength="1" oninput="otpInputHandler(this, 1)" id="otp1" value="4">
+              <input type="text" class="otp-input" maxlength="1" oninput="otpInputHandler(this, 2)" id="otp2" value="7">
+              <input type="text" class="otp-input" maxlength="1" oninput="otpInputHandler(this, 3)" id="otp3" value="2">
+              <input type="text" class="otp-input" maxlength="1" oninput="otpInputHandler(this, 4)" id="otp4" value="9">
+              <input type="text" class="otp-input" maxlength="1" oninput="otpInputHandler(this, 5)" id="otp5" value="1">
+            </div>
+            <button class="btn btn-gold btn-lg btn-block" onclick="verifyOTPAndComplete()" style="max-width: 320px; margin: 0 auto;">Verify & Complete Registration</button>
+            <p class="text-sm text-muted mt-lg">Didn't receive the code? <a href="#" onclick="showToast('Verification code resent!', 'success'); return false;">Resend</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">ETA</div>
+      <span>ETA Jets</span>
+    </div>
+    <nav class="sidebar-nav">
+      <!-- Client Nav -->
+      <div id="clientNav">
+        <div class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')"><span class="nav-icon">⊞</span> Dashboard</div>
+        <div class="nav-item" data-view="quotes" onclick="navigate('quotes')"><span class="nav-icon">✧</span> Quotes <span class="nav-badge">2</span></div>
+        <div class="nav-item" data-view="trips" onclick="navigate('trips')"><span class="nav-icon">✈</span> Trips</div>
+        <div class="nav-item" data-view="passengers" onclick="navigate('passengers')"><span class="nav-icon">👤</span> Passengers</div>
+        <div class="nav-item" data-view="documents" onclick="navigate('documents')"><span class="nav-icon">📄</span> Documents</div>
+        <div class="nav-item" data-view="financing" onclick="navigate('financing')"><span class="nav-icon">🏦</span> Financing</div>
+        <div class="nav-item" data-view="profile" onclick="navigate('profile')"><span class="nav-icon">⚙</span> Profile</div>
+      </div>
+      <!-- Broker Nav -->
+      <div id="brokerNav" class="hidden">
+        <div class="nav-item active" data-view="brokerDash" onclick="navigate('brokerDash')"><span class="nav-icon">⊞</span> Dashboard</div>
+        <div class="nav-item" data-view="brokerRequests" onclick="navigate('brokerRequests')"><span class="nav-icon">📋</span> Requests <span class="nav-badge">5</span></div>
+        <div class="nav-item" data-view="brokerPricing" onclick="navigate('brokerPricing')"><span class="nav-icon">💲</span> Price & Quote</div>
+        <div class="nav-item" data-view="brokerClients" onclick="navigate('brokerClients')"><span class="nav-icon">👥</span> Clients</div>
+        <div class="nav-item" data-view="brokerFinancing" onclick="navigate('brokerFinancing')"><span class="nav-icon">🏦</span> Financing Tracker</div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">© 2026 ETA Jets — Powered by JM Ventures</div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileSidebar()"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-icon mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <button class="btn btn-gold btn-sm" id="topNewTrip" onclick="navigate('wizard')">✦ Start New Trip</button>
+      <button class="btn btn-ghost broker-btn" onclick="showToast('Your broker has been notified.', 'success')">💬 Contact Broker</button>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-icon notification-bell" onclick="toggleNotifications()">🔔<span class="bell-badge">3</span></button>
+      <div style="position:relative;">
+        <div class="avatar-btn" onclick="toggleAvatarMenu(event)">
+          <div class="avatar-circle" id="avatarInitials">JW</div>
+          <span class="avatar-name" id="avatarNameText">James W.</span>
+        </div>
+        <div class="avatar-dropdown" id="avatarDropdown">
+          <div class="avatar-dropdown-item" onclick="navigate('profile'); closeMenus();">⚙ My Profile</div>
+          <div class="avatar-dropdown-item" onclick="navigate('profile'); closeMenus();">🔧 Account Settings</div>
+          <div class="avatar-dropdown-item danger" onclick="doLogout()">↪ Logout</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="notif-backdrop" id="notifBackdrop" onclick="closeNotifications()"></div>
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header"><h3>Notifications</h3><button class="btn btn-ghost btn-sm" onclick="closeNotifications()">✕</button></div>
+    <div class="notif-item unread" onclick="navigate('quoteDetail')"><div class="notif-title">New Quote Available</div><div class="notif-desc">Your quote for Teterboro → Miami is ready to review.</div><div class="notif-time">2 hours ago</div></div>
+    <div class="notif-item unread"><div class="notif-title">Payment Received</div><div class="notif-desc">$12,500 deposit confirmed for Trip #JM-2847.</div><div class="notif-time">Yesterday</div></div>
+    <div class="notif-item unread"><div class="notif-title">Trip Confirmed</div><div class="notif-desc">Your upcoming flight on Mar 15 has been confirmed.</div><div class="notif-time">2 days ago</div></div>
+    <div class="notif-item"><div class="notif-title">Financing: Fund Request Approved</div><div class="notif-desc">$38,500 disbursed from your financing account for TEB → MIA.</div><div class="notif-time">2 days ago</div></div>
+    <div class="notif-item"><div class="notif-title">Document Expiring</div><div class="notif-desc">Sarah Williams' passport expires in 30 days.</div><div class="notif-time">3 days ago</div></div>
+  </div>
+
+  <main class="main-content">
+
+    <!-- ═══ CLIENT DASHBOARD ═══ -->
+    <div id="view-dashboard" class="view">
+      <div class="welcome-section">
+        <h1>Good afternoon, James.</h1>
+        <p>Here's your flight overview.</p>
+      </div>
+      <div class="quick-actions">
+        <button class="btn btn-gold" onclick="navigate('wizard')">✦ Start New Trip</button>
+        <button class="btn btn-outline" onclick="navigate('wizard')">↻ Repeat Last Trip</button>
+        <button class="btn btn-outline" onclick="navigate('financing')">🏦 Financing</button>
+        <button class="btn btn-outline" onclick="showToast('Your broker has been notified.', 'success')">💬 Contact Broker</button>
+      </div>
+      <div class="dash-grid">
+        <div class="card dash-tile">
+          <div class="tile-label">Active Quote</div>
+          <div class="tile-value">TEB → MIA</div>
+          <div class="tile-sub"><span class="badge badge-warning">Expiring Soon</span></div>
+          <div class="tile-action"><button class="btn btn-sm btn-outline" onclick="navigate('quoteDetail')">View Quote</button></div>
+        </div>
+        <div class="card dash-tile">
+          <div class="tile-label">Upcoming Trip</div>
+          <div class="tile-value">Mar 15, 2026</div>
+          <div class="tile-sub">Teterboro → Aspen</div>
+          <div class="tile-action"><button class="btn btn-sm btn-outline" onclick="navigate('tripDetail')">View Trip</button></div>
+        </div>
+        <div class="card dash-tile" id="dashFinApproved">
+          <div class="tile-label">Financing Status</div>
+          <div class="tile-value"><span class="badge badge-success">Approved</span></div>
+          <div class="tile-sub">$250,000 facility</div>
+          <div class="tile-action"><button class="btn btn-sm btn-outline" onclick="navigate('financing')">View Details</button></div>
+        </div>
+        <div class="card dash-tile hidden" id="dashFinNotRegistered">
+          <div class="tile-label">Financing Status</div>
+          <div class="tile-value"><span class="badge badge-neutral">Not Registered</span></div>
+          <div class="tile-sub">Flexible financing available</div>
+          <div class="tile-action"><button class="btn btn-sm btn-gold" onclick="navigate('financing')">Request Financing</button></div>
+        </div>
+        <div class="card dash-tile">
+          <div class="tile-label">Funds on Account</div>
+          <div class="tile-value">$47,250.00</div>
+          <div class="tile-sub">Available balance</div>
+          <div class="tile-action"><button class="btn btn-sm btn-outline" onclick="navigate('financing')">View Ledger</button></div>
+        </div>
+      </div>
+      <div class="card activity-feed">
+        <div class="card-header"><div class="card-title">Recent Activity</div></div>
+        <div class="activity-item"><div class="activity-dot"></div><div><div>Quote received for TEB → MIA</div><div class="activity-time">Today, 2:15 PM</div></div></div>
+        <div class="activity-item"><div class="activity-dot"></div><div><div>Payment of $12,500 confirmed</div><div class="activity-time">Yesterday, 11:30 AM</div></div></div>
+        <div class="activity-item"><div class="activity-dot"></div><div><div>Contract signed for Trip #JM-2847</div><div class="activity-time">Feb 14, 4:45 PM</div></div></div>
+        <div class="activity-item"><div class="activity-dot"></div><div><div>Passenger Sarah Williams added</div><div class="activity-time">Feb 12, 3:20 PM</div></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ BOOKING WIZARD ═══ -->
+    <div id="view-wizard" class="view hidden">
+      <div class="wizard-container">
+        <div class="page-header"><h1>New Trip Request</h1></div>
+        <div class="wizard-progress">
+          <div class="wizard-step active" data-step="1"><span class="step-num">1</span> Trip Details</div>
+          <div class="wizard-step-line"></div>
+          <div class="wizard-step" data-step="2"><span class="step-num">2</span> Passengers</div>
+          <div class="wizard-step-line"></div>
+          <div class="wizard-step" data-step="3"><span class="step-num">3</span> Submit</div>
+        </div>
+        <div class="wizard-autosave"><span class="save-dot">●</span> Saved</div>
+
+        <!-- Step 1: Trip Details (B-8 jet type added) -->
+        <div id="wizardStep1" class="wizard-card card">
+          <h2>Trip Details</h2>
+          <div class="leg-section" id="leg1">
+            <div class="leg-header"><h3>Leg 1</h3></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">From</label><input type="text" class="form-input" placeholder="Search airport…" value="KTEB – Teterboro"></div>
+              <div class="form-group"><label class="form-label">To</label><input type="text" class="form-input" placeholder="Search airport…" value="KMIA – Miami Intl"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" value="2026-03-20"></div>
+              <div class="form-group"><label class="form-label">Time Preference</label>
+                <select class="form-select"><option>Exact Time</option><option selected>Flexible ± 1h</option><option>Flexible ± 2h</option><option>Morning</option><option>Afternoon</option></select>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Departure Time</label><input type="time" class="form-input" value="10:00" style="max-width: 200px;"></div>
+          </div>
+          <button class="btn btn-ghost btn-sm mb-md" onclick="addLeg()">+ Add Leg</button>
+          <div id="additionalLegs"></div>
+          <!-- Route Map (U-2) -->
+          <div class="route-map" style="margin-bottom: 20px;">
+            <svg viewBox="0 0 600 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="100" y1="60" x2="500" y2="60" stroke="#c9a96e" stroke-width="2" stroke-dasharray="8 4"/>
+              <circle cx="100" cy="60" r="8" fill="#1a1f36"/><circle cx="500" cy="60" r="8" fill="#1a1f36"/>
+              <circle cx="100" cy="60" r="4" fill="#c9a96e"/><circle cx="500" cy="60" r="4" fill="#c9a96e"/>
+              <text x="100" y="90" text-anchor="middle" font-size="12" fill="#6b7280" font-family="Inter, sans-serif">TEB</text>
+              <text x="500" y="90" text-anchor="middle" font-size="12" fill="#6b7280" font-family="Inter, sans-serif">MIA</text>
+              <text x="100" y="40" text-anchor="middle" font-size="10" fill="#9ca3af" font-family="Inter, sans-serif">Teterboro, NJ</text>
+              <text x="500" y="40" text-anchor="middle" font-size="10" fill="#9ca3af" font-family="Inter, sans-serif">Miami, FL</text>
+              <text x="300" y="50" text-anchor="middle" font-size="11" fill="#c9a96e" font-family="Inter, sans-serif">~2.5 hrs</text>
+              <polygon points="460,55 470,60 460,65" fill="#c9a96e"/>
+            </svg>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Passengers</label><input type="number" class="form-input" value="4" min="1" max="19" style="max-width: 120px;"></div>
+            <div class="form-group"><label class="form-label">Jet Type Preference</label>
+              <select class="form-select"><option value="">No preference</option><option>Light</option><option selected>Mid-Size</option><option>Super Mid</option><option>Heavy</option><option>Ultra Long Range</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Special Requests</label>
+            <div class="chip-group mb-sm">
+              <span class="chip" onclick="toggleChip(this)">🍽 Catering</span>
+              <span class="chip" onclick="toggleChip(this)">🚗 Ground Transport</span>
+              <span class="chip selected" onclick="toggleChip(this)">🐾 Pets</span>
+              <span class="chip" onclick="toggleChip(this)">🥃 Premium Spirits</span>
+            </div>
+            <textarea class="form-textarea" placeholder="Any additional requests or preferences…" rows="3">Traveling with a small dog (under 20 lbs).</textarea>
+          </div>
+          <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="navigate('dashboard')">Cancel</button>
+            <button class="btn btn-primary" onclick="wizardNext(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Passengers (B-10 share link) -->
+        <div id="wizardStep2" class="wizard-card card hidden">
+          <h2>Select Passengers</h2>
+          <div class="form-group"><input type="text" class="form-input" placeholder="Search passengers…"></div>
+          <p class="text-sm text-muted mb-md">Recent passengers</p>
+          <div class="flex flex-col gap-sm mb-md">
+            <div class="passenger-card-select selected" onclick="togglePassenger(this)"><div class="passenger-avatar">JW</div><div><div class="font-medium">James Williams</div><div class="text-xs text-muted">US Passport • Exp 2029</div></div></div>
+            <div class="passenger-card-select selected" onclick="togglePassenger(this)"><div class="passenger-avatar">SW</div><div><div class="font-medium">Sarah Williams</div><div class="text-xs text-muted">US Passport • Exp 2027</div></div></div>
+            <div class="passenger-card-select" onclick="togglePassenger(this)"><div class="passenger-avatar">MJ</div><div><div class="font-medium">Michael Johnson</div><div class="text-xs text-muted">US Passport • Exp 2028</div></div></div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openAddPassenger()">+ Add New Passenger</button>
+          <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="wizardNext(1)">← Back</button>
+            <button class="btn btn-primary" onclick="wizardNext(3)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review & Submit -->
+        <div id="wizardStep3" class="wizard-card card hidden">
+          <h2>Review & Submit Request</h2>
+          <p class="text-sm text-muted mb-lg">Review your trip details before submitting. Your broker will review and send you a quote with pricing options.</p>
+          <div class="review-section"><div class="review-section-header"><h3>Trip Details</h3><a href="#" onclick="wizardNext(1); return false;" class="text-sm text-gold">Edit</a></div>
+            <div class="review-row"><span class="label">Route</span><span>TEB → MIA</span></div>
+            <div class="review-row"><span class="label">Date</span><span>March 20, 2026</span></div>
+            <div class="review-row"><span class="label">Time</span><span>~10:00 AM (Flexible ± 1h)</span></div>
+            <div class="review-row"><span class="label">Jet Type</span><span>Mid-Size</span></div>
+            <div class="review-row"><span class="label">Special Requests</span><span>Pets (small dog)</span></div>
+          </div>
+          <div class="review-section"><div class="review-section-header"><h3>Passengers</h3><a href="#" onclick="wizardNext(2); return false;" class="text-sm text-gold">Edit</a></div>
+            <div class="review-row"><span class="label">Passenger 1</span><span>James Williams</span></div>
+            <div class="review-row"><span class="label">Passenger 2</span><span>Sarah Williams</span></div>
+          </div>
+          <label class="checkbox-label mt-md"><input type="checkbox" id="confirmDetailsCheck"> I confirm all details are correct.</label>
+          <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="wizardNext(2)">← Back</button>
+            <button class="btn btn-gold btn-lg" onclick="submitRequest()">Submit Request to Broker</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TRIP SUBMITTED (Section 6.3) ═══ -->
+    <div id="view-tripSubmitted" class="view hidden">
+      <div class="success-view">
+        <div class="success-icon" style="background: var(--info-bg); color: var(--info);">✈</div>
+        <h1>Trip Request Submitted</h1>
+        <p>Your trip request has been submitted. Your broker will review and send you a quote shortly.</p>
+        <div class="card mt-lg" style="text-align: left; max-width: 480px; margin-left: auto; margin-right: auto;">
+          <div class="review-row"><span class="label">Route</span><span>TEB → MIA</span></div>
+          <div class="review-row"><span class="label">Date</span><span>March 20, 2026</span></div>
+          <div class="review-row"><span class="label">Passengers</span><span>2</span></div>
+          <div class="review-row" style="border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 8px;"><span class="label">Estimated Response</span><span class="font-medium" style="color: var(--gold-dark);">Within 1–2 hours</span></div>
+          <div class="review-row"><span class="label">Assigned Broker</span><span>Jay Martinez</span></div>
+          <div class="review-row"><span class="label">Broker Contact</span><span><a href="#">jay@etajets.com</a> • (212) 555-0199</span></div>
+        </div>
+        <div class="success-actions mt-lg">
+          <button class="btn btn-outline" onclick="showToast('Your broker has been notified.', 'success')">💬 Contact Broker</button>
+          <button class="btn btn-gold" onclick="navigate('dashboard')">Go to Dashboard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ QUOTES LIST ═══ -->
+    <div id="view-quotes" class="view hidden">
+      <div class="page-header"><h1>Your Quotes</h1><p>Review and accept aircraft options from your broker.</p></div>
+      <div class="card trip-list-card" onclick="navigate('quoteDetail')"><div><div class="trip-route">Teterboro → Miami</div><div class="trip-date">March 20, 2026 • 2 options • $38,500 – $52,800</div></div><div class="flex items-center gap-sm"><span class="badge badge-warning">Expiring Soon</span><span style="color: var(--text-muted);">→</span></div></div>
+      <div class="card trip-list-card" onclick="navigate('quoteDetail')"><div><div class="trip-route">Miami → Aspen</div><div class="trip-date">April 5, 2026 • 3 options • $41,200 – $68,000</div></div><div class="flex items-center gap-sm"><span class="badge badge-info">New</span><span style="color: var(--text-muted);">→</span></div></div>
+    </div>
+
+    <!-- ═══ QUOTE DETAIL (U-2 map, U-7 trip bar, U-10 operator branding, amenities note) ═══ -->
+    <div id="view-quoteDetail" class="view hidden">
+      <div class="quote-header-bar"><div><div class="quote-route">Teterboro <span class="route-arrow">→</span> Miami</div><div class="text-sm text-muted mt-sm">March 20, 2026 • 2 passengers • Ref #QT-4821</div></div><span class="badge badge-warning" style="font-size: 0.75rem; padding: 5px 14px;">Expiring Soon</span></div>
+
+      <!-- Route Map (U-2) -->
+      <div class="route-map">
+        <svg viewBox="0 0 600 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="100" y1="60" x2="500" y2="60" stroke="#c9a96e" stroke-width="2" stroke-dasharray="8 4"/>
+          <circle cx="100" cy="60" r="8" fill="#1a1f36"/><circle cx="500" cy="60" r="8" fill="#1a1f36"/>
+          <circle cx="100" cy="60" r="4" fill="#c9a96e"/><circle cx="500" cy="60" r="4" fill="#c9a96e"/>
+          <text x="100" y="90" text-anchor="middle" font-size="12" fill="#6b7280" font-family="Inter, sans-serif">TEB</text>
+          <text x="500" y="90" text-anchor="middle" font-size="12" fill="#6b7280" font-family="Inter, sans-serif">MIA</text>
+          <text x="100" y="40" text-anchor="middle" font-size="10" fill="#9ca3af" font-family="Inter, sans-serif">Teterboro, NJ</text>
+          <text x="500" y="40" text-anchor="middle" font-size="10" fill="#9ca3af" font-family="Inter, sans-serif">Miami, FL</text>
+          <text x="300" y="50" text-anchor="middle" font-size="11" fill="#c9a96e" font-family="Inter, sans-serif">~2.5 hrs</text>
+          <polygon points="460,55 470,60 460,65" fill="#c9a96e"/>
+        </svg>
+      </div>
+
+      <!-- Operator Branding (U-10) -->
+      <div class="operator-info">
+        <div class="operator-logo">FA</div>
+        <div class="operator-details">
+          <div class="op-name">Operated by FlyAlliance</div>
+          <div class="op-meta">Part 135 Air Carrier • Fort Lauderdale, FL • (954) 555-0120</div>
+        </div>
+      </div>
+
+      <div class="expiry-banner">⏱ This quote expires in <span class="timer" id="expiryTimer">12h 43m</span>. Accept now to lock in pricing.</div>
+
+      <div class="aircraft-grid">
+        <div class="card aircraft-card" onclick="selectAircraft(this)">
+          <div class="aircraft-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/D-CFLY_Cessna_560XL_Citation_XLS%2B_C56X_c_n_560-6014_-_AHO_%2847319425611%29.jpg/1280px-D-CFLY_Cessna_560XL_Citation_XLS%2B_C56X_c_n_560-6014_-_AHO_%2847319425611%29.jpg" alt="Cessna Citation XLS+"></div>
+          <div class="aircraft-body">
+            <h3>Citation XLS+</h3>
+            <div class="aircraft-operator">Operated by FlyAlliance</div>
+            <div class="aircraft-specs">
+              <div class="spec-item"><span class="spec-icon">💺</span> 8 Seats</div>
+              <div class="spec-item"><span class="spec-icon">📏</span> 2,100 nm range</div>
+              <div class="spec-item"><span class="spec-icon">📐</span> Mid cabin</div>
+              <div class="spec-item"><span class="spec-icon">🧳</span> 6 bags</div>
+            </div>
+            <div class="aircraft-amenities"><span class="amenity">📶 Wi-Fi</span><span class="amenity">🐾 Pet OK</span></div>
+            <div class="text-xs text-muted mb-sm">Complimentary Wi-Fi, standard catering (snacks, bottled water, coffee)</div>
+            <div class="text-xs text-muted mb-sm">Free cancellation up to 72h before departure</div>
+            <div class="aircraft-price">$38,500 <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); selectAircraftAndScroll(0)">Select</button></div>
+          </div>
+        </div>
+        <div class="card aircraft-card" onclick="selectAircraft(this)">
+          <div class="aircraft-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/VistaJet_Malta%2C_9H-VCE%2C_Bombardier_Challenger_350_%2849580844437%29.jpg/1280px-VistaJet_Malta%2C_9H-VCE%2C_Bombardier_Challenger_350_%2849580844437%29.jpg" alt="Bombardier Challenger 350"></div>
+          <div class="aircraft-body">
+            <h3>Challenger 350</h3>
+            <div class="aircraft-operator">Operated by FlyAlliance</div>
+            <div class="aircraft-specs">
+              <div class="spec-item"><span class="spec-icon">💺</span> 10 Seats</div>
+              <div class="spec-item"><span class="spec-icon">📏</span> 3,200 nm range</div>
+              <div class="spec-item"><span class="spec-icon">📐</span> Super mid cabin</div>
+              <div class="spec-item"><span class="spec-icon">🧳</span> 10 bags</div>
+            </div>
+            <div class="aircraft-amenities"><span class="amenity">📶 Wi-Fi</span><span class="amenity">🐾 Pet OK</span><span class="amenity">🛏 Divan</span></div>
+            <div class="text-xs text-muted mb-sm">Complimentary Wi-Fi, premium catering (full meal service, beverages)</div>
+            <div class="text-xs text-muted mb-sm">Free cancellation up to 48h before departure</div>
+            <div class="aircraft-price">$52,800 <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); selectAircraftAndScroll(1)">Select</button></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm mb-lg" onclick="openModal('compareModal')">⇄ Compare Aircraft</button>
+
+      <!-- Price Breakdown with amenities note -->
+      <div class="price-drawer" id="priceDrawer">
+        <div class="price-drawer-toggle" onclick="togglePriceDrawer()"><span>Price Breakdown</span><span id="drawerArrow">▾</span></div>
+        <div class="price-drawer-content">
+          <div class="price-row"><span>Base charter</span><span>$32,000</span></div>
+          <div class="price-row"><span>Repositioning</span><span>$3,500</span></div>
+          <div class="price-row"><span>FET (7.5%)</span><span>$2,400</span></div>
+          <div class="price-row"><span>Segment fees</span><span>$600</span></div>
+          <div class="price-row total"><span>Total</span><span>$38,500</span></div>
+          <div class="price-note">Includes complimentary Wi-Fi, standard catering (snacks, bottled water, coffee).</div>
+        </div>
+      </div>
+      <div class="quote-actions">
+        <button class="btn btn-gold btn-lg" onclick="navigate('confirmBook')">Accept & Book</button>
+        <button class="btn btn-outline" onclick="showToast('Message sent to your broker.', 'success')">✉ Message Broker</button>
+        <button class="btn btn-ghost" onclick="openModal('declineModal')">Decline</button>
+      </div>
+    </div>
+
+    <!-- ═══ QUOTE ACCEPTANCE FLOW (3-step: Select → Sign → Pay) ═══ -->
+    <div id="view-confirmBook" class="view hidden">
+      <div class="confirm-book-container">
+        <!-- Trip Summary Bar (U-7) — persistent across all steps -->
+        <div class="trip-summary-bar">
+          <div class="tsb-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/D-CFLY_Cessna_560XL_Citation_XLS%2B_C56X_c_n_560-6014_-_AHO_%2847319425611%29.jpg/200px-D-CFLY_Cessna_560XL_Citation_XLS%2B_C56X_c_n_560-6014_-_AHO_%2847319425611%29.jpg" alt="Citation XLS+"></div>
+          <div class="tsb-info"><div class="tsb-route">TEB → MIA • Citation XLS+</div><div class="tsb-detail">March 20, 2026 • 2 passengers</div></div>
+          <div class="tsb-price">$38,500</div>
+        </div>
+
+        <!-- Sub-step Progress -->
+        <div class="wizard-progress" style="max-width: 500px; margin: 0 auto 32px;">
+          <div class="wizard-step active" data-bstep="1"><span class="step-num">1</span> Select</div>
+          <div class="wizard-step-line" id="bline1"></div>
+          <div class="wizard-step" data-bstep="2"><span class="step-num">2</span> Sign</div>
+          <div class="wizard-step-line" id="bline2"></div>
+          <div class="wizard-step" data-bstep="3"><span class="step-num">3</span> Pay</div>
+        </div>
+
+        <!-- Step 2: Sign Contract (U-8 signature pad, U-11 terms) -->
+        <div id="bookStep2" class="card mb-lg">
+          <h2 class="mb-md">Sign Charter Agreement</h2>
+          <div class="contract-viewer">
+            <p><strong>AIRCRAFT CHARTER AGREEMENT</strong> — JMV-2026-4821</p><br>
+            <p>This Agreement is entered into by ETA Jets LLC ("Broker") on behalf of FlyAlliance ("Operator") and James Williams ("Client") for a Citation XLS+ charter: KTEB → KMIA, March 20, 2026.</p><br>
+            <p>Total price: $38,500.00. Full payment due upon execution. Free cancellation up to 72 hours before departure.</p><br>
+            <p><strong>Part 135 Air Carrier Operations:</strong> This flight is operated under FAA Part 135 by the designated air carrier (FlyAlliance). The Operator holds exclusive operational control.</p><br>
+            <p><strong>Cancellation Policy:</strong> Free cancellation up to 72 hours before scheduled departure. Cancellations within 72 hours are subject to a 50% fee. No-shows forfeit 100% of charter cost.</p><br>
+            <p style="color: var(--text-muted); font-style: italic;">[Full terms continue — scroll to review all provisions]</p>
+          </div>
+          <div style="margin-top: 12px;">
+            <button class="btn btn-outline btn-sm">⬇ Download Contract</button>
+          </div>
+          <label class="checkbox-label mt-md"><input type="checkbox" id="agreeTermsCheck"> I have read and agree to the charter terms and conditions, including the Part 135 operating provisions.</label>
+          <div class="signature-pad-wrap mt-md">
+            <label class="form-label">Your Signature</label>
+            <canvas class="signature-pad" id="signaturePad" width="400" height="120"></canvas>
+            <div class="sig-actions"><button class="btn btn-ghost btn-sm" onclick="clearSignature()">Clear</button></div>
+            <div class="text-xs text-muted mt-sm" style="max-width: 400px; line-height: 1.5;">
+              <strong>Tech note:</strong> This inline signature pad uses HTML5 Canvas (<code>signature_pad</code> library) to capture freehand signatures directly in the browser — no third-party redirect required. Works on desktop (mouse) and mobile (touch). Captured signatures are exported as PNG/SVG and attached to the contract PDF server-side. Recommend validating with legal counsel that Canvas-captured e-signatures meet requirements for charter agreements in relevant jurisdictions.
+            </div>
+          </div>
+          <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="navigate('quoteDetail')">← Back to Quote</button>
+            <button class="btn btn-primary btn-lg" onclick="bookStepNext(3)">Sign & Continue to Payment →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Pay -->
+        <div id="bookStep3" class="hidden">
+          <div class="card mb-lg">
+            <h2 class="mb-md">Payment</h2>
+
+            <!-- Payment Total -->
+            <div class="payment-schedule-card" style="margin-bottom: 20px;">
+              <div class="schedule-row"><div><div class="font-medium">Total Due Today</div><div class="text-xs text-muted">Full charter cost</div></div><div class="font-semibold">$38,500</div></div>
+            </div>
+
+            <!-- Payment method selection -->
+            <h3 style="font-family: 'Inter', sans-serif; font-size: 0.9375rem; font-weight: 600; margin-bottom: 16px;">Select Payment Method</h3>
+
+            <!-- a) Credit Card -->
+            <div class="payment-option selected" onclick="selectPaymentMethod(this, 'card')"><input type="radio" name="bookPayMethod" checked><div class="payment-option-content"><h4>Credit Card</h4><p>Pay securely with Visa, Mastercard, or AMEX.</p></div></div>
+            <div id="payCard">
+              <div class="card card-flat" style="background: var(--surface); padding: 20px; margin-bottom: 12px;">
+                <div class="flex items-center justify-between mb-md"><div class="flex items-center gap-md"><span style="font-size: 1.25rem;">💳</span><div><div class="font-medium text-sm">Visa ending in 4242</div><div class="text-xs text-muted">Expires 08/2028</div></div></div><span class="badge badge-gold">Saved Card</span></div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label">Card Number</label><input type="text" class="form-input" placeholder="•••• •••• •••• ••••" value="•••• •••• •••• 4242"></div>
+                  <div class="form-group"><label class="form-label">Expiry / CVV</label>
+                    <div class="flex gap-sm"><input type="text" class="form-input" placeholder="MM/YY" value="08/28" style="max-width:100px;"><input type="text" class="form-input" placeholder="CVV" value="•••" style="max-width:80px;"></div>
+                  </div>
+                </div>
+                <label class="checkbox-label"><input type="checkbox"> Save this card for future use</label>
+                <label class="checkbox-label"><input type="checkbox" checked> Authorize charge of $38,500</label>
+              </div>
+            </div>
+
+            <!-- b) Wire Transfer -->
+            <div class="payment-option" onclick="selectPaymentMethod(this, 'wire')"><input type="radio" name="bookPayMethod"><div class="payment-option-content"><h4>Wire Transfer</h4><p>Pay via bank wire. A credit card hold is also required as security.</p></div></div>
+            <div id="payWire" class="hidden">
+              <div class="card card-flat" style="background: var(--surface); padding: 20px; margin-bottom: 12px;">
+                <div class="wire-instructions" style="background: var(--white);">
+                  <div class="wire-row"><span class="label">Company</span><span>ETA Jets LLC</span></div>
+                  <div class="wire-row"><span class="label">Bank</span><span>JP Morgan Chase</span></div>
+                  <div class="wire-row"><span class="label">Routing</span><span>021000021 <span class="copy-btn" onclick="copyText('021000021')">Copy</span></span></div>
+                  <div class="wire-row"><span class="label">Account</span><span>●●●●4829 <span class="copy-btn" onclick="copyText('9384004829')">Copy</span></span></div>
+                  <div class="wire-row"><span class="label">Swift Code</span><span>CHASUS33 <span class="copy-btn" onclick="copyText('CHASUS33')">Copy</span></span></div>
+                  <div class="wire-row"><span class="label">Reference</span><span>QT-4821 <span class="copy-btn" onclick="copyText('QT-4821')">Copy</span></span></div>
+                </div>
+                <label class="checkbox-label mt-md"><input type="checkbox"> I confirm I will initiate wire transfer.</label>
+                <!-- Credit Card Hold (P-5) -->
+                <div class="card-hold-section" style="margin-top: 16px;">
+                  <h4 style="font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 600; margin-bottom: 8px;">⚠ Credit Card Hold Required</h4>
+                  <p class="text-sm text-muted mb-md">A temporary hold of $38,500 is placed on your card for payment security. Released once wire is received.</p>
+                  <div class="form-row">
+                    <div class="form-group"><label class="form-label">Card Number</label><input type="text" class="form-input" placeholder="•••• •••• •••• ••••" value="•••• •••• •••• 4242"></div>
+                    <div class="form-group"><label class="form-label">Expiry / CVV</label>
+                      <div class="flex gap-sm"><input type="text" class="form-input" placeholder="MM/YY" value="08/28" style="max-width:100px;"><input type="text" class="form-input" placeholder="CVV" value="•••" style="max-width:80px;"></div>
+                    </div>
+                  </div>
+                  <label class="checkbox-label"><input type="checkbox" checked> Authorize temporary hold of $38,500 on this card.</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- c) Funds on Account -->
+            <div class="payment-option" onclick="selectPaymentMethod(this, 'foa')"><input type="radio" name="bookPayMethod"><div class="payment-option-content"><h4>Funds on Account</h4><p>Apply your available balance of $47,250.00.</p></div></div>
+            <div id="payFOA" class="hidden">
+              <div class="card card-flat" style="background: var(--surface); padding: 20px; margin-bottom: 12px;">
+                <div class="review-row"><span class="label">Available Balance</span><span class="font-semibold" style="color: var(--success);">$47,250.00</span></div>
+                <div class="review-row"><span class="label">Amount to Apply</span><span class="font-semibold">$38,500.00</span></div>
+                <div class="review-row"><span class="label">Remaining After Payment</span><span>$8,750.00</span></div>
+                <label class="checkbox-label mt-sm"><input type="checkbox" checked> Apply available balance to this booking.</label>
+              </div>
+            </div>
+
+            <!-- d) Financing -->
+            <div class="payment-option" onclick="selectPaymentMethod(this, 'flex')"><input type="radio" name="bookPayMethod"><div class="payment-option-content"><h4>Financing</h4><p>Fly now, pay over time with flexible terms.</p></div></div>
+            <div id="payFlex" class="hidden">
+              <!-- Prototype: Toggle financing state for payment -->
+              <div style="margin-bottom: 12px; padding: 10px 14px; background: var(--warning-bg); border: 1px solid rgba(245,158,11,0.2); border-radius: var(--radius); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                <span class="text-xs font-medium" style="color: var(--warning);">⚙ Prototype: Toggle financing state</span>
+                <div class="flex gap-sm">
+                  <button class="btn btn-sm btn-outline" id="payFlexToggleNotReg" onclick="setPayFlexState(false)">Not Registered</button>
+                  <button class="btn btn-sm btn-gold" id="payFlexToggleApproved" onclick="setPayFlexState(true)">Registered & Approved</button>
+                </div>
+              </div>
+
+              <!-- Registered & Approved state -->
+              <div id="payFlexApproved">
+                <div class="card card-flat" style="background: var(--surface); padding: 20px; margin-bottom: 12px;">
+                  <div class="review-row"><span class="label">Financing Account Status</span><span class="badge badge-success">Active</span></div>
+                  <div class="review-row"><span class="label">Available Funds</span><span class="font-semibold" style="color: var(--success);">$187,500.00</span></div>
+                  <div class="review-row"><span class="label">Amount Requested</span><span class="font-semibold">$38,500.00</span></div>
+                  <div class="financing-edu mt-md">
+                    <h4>How It Works</h4>
+                    <p>Funds are allocated from your financing account to cover this flight.</p>
+                    <p>Repayment follows your existing terms (12-month revolving, 8.9% APR).</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Not Registered state -->
+              <div id="payFlexNotRegistered" class="hidden">
+                <div class="card card-flat" style="background: var(--surface); padding: 20px; margin-bottom: 12px;">
+                  <div style="text-align: center; padding: 12px 0;">
+                    <div style="font-size: 2rem; margin-bottom: 12px;">🏦</div>
+                    <h4 style="font-family: 'Inter', sans-serif; margin-bottom: 8px;">Finance Your Flight</h4>
+                    <p class="text-sm text-muted" style="max-width: 360px; margin: 0 auto 16px;">Get pre-qualified for flexible financing and fly now, pay over time. Our application takes just a few minutes.</p>
+                    <div class="financing-edu" style="text-align: left; margin-bottom: 0;">
+                      <h4>How It Works</h4>
+                      <p>• Complete the funding pre-qualification form</p>
+                      <p>• Connect your bank account via Plaid</p>
+                      <p>• Upload required documents</p>
+                      <p>• Get approved and pay with your financing account</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="bookStepNext(2)">← Back to Contract</button>
+            <button class="btn btn-gold btn-lg" id="btnCompletePayment" onclick="completeBooking()">Complete Payment</button>
+            <button class="btn btn-gold btn-lg hidden" id="btnRequestFinancing" onclick="navigate('financingApply')">Request Financing</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FINANCING APPLICATION (for unenrolled clients) — 3-step wizard ═══ -->
+    <div id="view-financingApply" class="view hidden">
+      <div class="fin-apply-wizard" style="max-width: 720px; margin: 0 auto;">
+
+        <!-- Step 1/3 — Funding Pre-Qualification Form -->
+        <div id="finApplyStep1">
+          <h1 style="font-family: 'Inter', sans-serif; margin-bottom: 32px;"><span style="color: var(--gold-dark);">Step 1/3</span> – Funding Pre-Qualification Form</h1>
+
+          <div class="card" style="padding: 32px;">
+            <div class="form-row mb-md">
+              <div class="form-group"><label class="form-label">FIRST NAME *</label><input type="text" class="form-input" placeholder="" value="James"></div>
+              <div class="form-group"><label class="form-label">LAST NAME *</label><input type="text" class="form-input" placeholder="" value="Williams"></div>
+            </div>
+            <div class="form-group mb-md"><label class="form-label">ADDRESS *</label><input type="text" class="form-input" placeholder="Enter a location"></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;" class="mb-md">
+              <div class="form-group"><label class="form-label">CITY *</label><input type="text" class="form-input" placeholder=""></div>
+              <div class="form-group"><label class="form-label">STATE *</label><select class="form-select"><option value="">Select...</option><option>AL</option><option>AK</option><option>AZ</option><option>CA</option><option>CO</option><option>CT</option><option>FL</option><option selected>NY</option><option>NJ</option><option>TX</option></select></div>
+              <div class="form-group"><label class="form-label">ZIP *</label><input type="text" class="form-input" placeholder=""></div>
+            </div>
+            <div class="form-row mb-md">
+              <div class="form-group"><label class="form-label">MOBILE *</label><input type="tel" class="form-input" placeholder=""></div>
+              <div class="form-group"><label class="form-label">EMAIL *</label><input type="email" class="form-input" value="james@example.com"></div>
+            </div>
+            <div class="form-row mb-lg">
+              <div class="form-group"><label class="form-label">DATE OF BIRTH *</label><input type="date" class="form-input"></div>
+              <div class="form-group"><label class="form-label">SSN # *</label><input type="password" class="form-input" placeholder=""></div>
+            </div>
+
+            <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.6; border-top: 1px solid var(--border-light); padding-top: 20px; margin-bottom: 20px;">
+              <p>This credit application will be submitted to Top Choice Financial, LLC ("Top Choice"), in connection with Top Choice's potential assignment of the credit account. For purposes of the following, "you" refers to the individual submitting this Credit Application. "We" or "us" refers to the creditor, as well as Top Choice as the potential assignee of the creditor. By signing below, you acknowledge and agree as follows: (1) the information in this Credit Application is truthful and complete; (2) you authorize us to underwrite and process this Credit Application using all of the information you have provided; (3) you agree that we may make such inquiries we consider necessary to evaluate your application and, subsequently, for purposes of reviewing, maintaining, or collecting any credit account you receive; (4) you agree that we or our affiliates may obtain consumer credit reports on you in connection with this Credit Application, and periodically in connection with any credit account you receive; (5) you consent to our sharing of this Credit Application, including in connection with verification of your credit, residential, and employment information, and you authorize anyone receiving a copy of this Credit Application to provide us with any information requested for such review and verification; (6) you understand that we will retain this Credit Application whether or not it is approved; (7) by providing your phone number(s) or e-mail address on this application, you agree that we or our affiliates, agents, or service providers may contact you at the number(s) or e-mail address listed regarding this application, any credit account you receive as a result of this application, your account payments, collection of your account, and other important servicing related communications, including customer satisfaction surveys. You understand these calls could be automatically dialed by an autodialing system and/or a prerecorded message may be played.</p>
+              <p style="margin-top: 12px;">By signing below, you acknowledge that you have read and understood the Credit Application and the disclosures provided above.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">PRINT NAME *</label><input type="text" class="form-input" value="James Williams"></div>
+              <div class="form-group"><label class="form-label">DATE</label><input type="text" class="form-input" value="02/25/2026" readonly></div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 24px;">
+            <button class="btn btn-primary btn-lg" onclick="finApplyStepNav(2)">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 2/3 — Connect to Plaid -->
+        <div id="finApplyStep2" class="hidden">
+          <h1 style="font-family: 'Inter', sans-serif; margin-bottom: 32px;"><span style="color: var(--gold-dark);">Step 2/3</span> – Connect to Plaid</h1>
+
+          <div class="card" style="padding: 48px 32px; text-align: center;">
+            <button class="btn btn-outline btn-lg" onclick="simulateFinPlaidConnect()" id="finPlaidConnectBtn">Connect Your Bank Account by Plaid</button>
+            <div id="finPlaidConnected" class="hidden" style="margin-top: 16px;">
+              <div class="flex items-center gap-md" style="justify-content: center;">
+                <span class="badge badge-success">✓</span>
+                <span class="font-medium">Bank account connected successfully</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 24px;">
+            <button class="btn btn-outline btn-lg" onclick="finApplyStepNav(1)" style="background: rgba(59,130,246,0.08); color: var(--info); border-color: transparent;">Back</button>
+            <button class="btn btn-primary btn-lg" onclick="finApplyStepNav(3)">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 3/3 — Attachments -->
+        <div id="finApplyStep3" class="hidden">
+          <h1 style="font-family: 'Inter', sans-serif; margin-bottom: 32px;"><span style="color: var(--gold-dark);">Step 3/3</span> – Attachments</h1>
+
+          <div class="card" style="padding: 32px;">
+            <!-- Bank Statements -->
+            <div style="margin-bottom: 28px;">
+              <label class="form-label" style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px;">Bank Statements</label>
+              <div class="fin-dropzone" onclick="simulateFinFileUpload(this)">
+                <p class="font-medium">Drag & Drop Files Here</p>
+                <p class="text-sm text-muted">or</p>
+                <p class="text-sm" style="color: var(--gold-dark); cursor: pointer;">Browse Files</p>
+              </div>
+              <div style="text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">0 of 12</div>
+            </div>
+
+            <!-- Driver's License -->
+            <div style="margin-bottom: 28px;">
+              <label class="form-label" style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px;">Driver's License</label>
+              <div class="fin-dropzone" onclick="simulateFinFileUpload(this)">
+                <p class="font-medium">Drag & Drop Files Here</p>
+                <p class="text-sm text-muted">or</p>
+                <p class="text-sm" style="color: var(--gold-dark); cursor: pointer;">Browse Files</p>
+              </div>
+              <div style="text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">0 of 12</div>
+            </div>
+
+            <!-- Void Check -->
+            <div>
+              <label class="form-label" style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px;">Void Check <span style="text-transform: none; font-weight: 400; font-size: 0.6875rem;">(for corresponding account to provided bank statements)</span></label>
+              <div class="fin-dropzone" onclick="simulateFinFileUpload(this)">
+                <p class="font-medium">Drag & Drop Files Here</p>
+                <p class="text-sm text-muted">or</p>
+                <p class="text-sm" style="color: var(--gold-dark); cursor: pointer;">Browse Files</p>
+              </div>
+              <div style="text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">0 of 12</div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 24px;">
+            <button class="btn btn-outline btn-lg" onclick="finApplyStepNav(2)" style="background: rgba(59,130,246,0.08); color: var(--info); border-color: transparent;">Back</button>
+            <button class="btn btn-primary btn-lg" onclick="navigate('financingProcessing')">Submit</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══ FINANCING PROCESSING (wait state) ═══ -->
+    <div id="view-financingProcessing" class="view hidden">
+      <div class="financing-redirect">
+        <div class="fin-icon" style="background: var(--warning-bg); color: var(--warning); animation: pulse 2s infinite;">⏳</div>
+        <h1>Processing Your Application...</h1>
+        <p class="text-muted">Thank you for submitting your application! Our team is reviewing now and will reach out via email shortly.</p>
+        <div class="card mt-lg" style="text-align: left;">
+          <div class="flex items-center gap-md mb-md"><div class="badge badge-success">✓</div><span class="text-sm">Application submitted</span></div>
+          <div class="flex items-center gap-md mb-md"><div class="badge badge-success">✓</div><span class="text-sm">Documents received</span></div>
+          <div class="flex items-center gap-md mb-md"><div class="badge badge-warning">⏳</div><span class="text-sm">Underwriting in progress...</span></div>
+          <div class="flex items-center gap-md"><div class="badge badge-neutral">—</div><span class="text-sm">Decision</span></div>
+        </div>
+        <div class="mt-lg flex gap-md" style="justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-gold btn-lg" onclick="navigate('financingApproved')">Simulate: Approved</button>
+          <button class="btn btn-danger" onclick="navigate('financingDenied')">Simulate: Denied</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FINANCING APPROVED ═══ -->
+    <div id="view-financingApproved" class="view hidden">
+      <div class="success-view">
+        <div class="success-icon">✓</div>
+        <h1>Financing Approved!</h1>
+        <p>Your credit application has been approved for a <strong>$250,000</strong> facility. To activate your financing account, complete your Flex registration using the invitation link sent to your email.</p>
+        <div class="card card-flat" style="background: var(--surface); padding: 24px; margin: 24px auto; max-width: 480px; text-align: left;">
+          <div class="flex items-center gap-md mb-md">
+            <span style="font-size: 1.5rem;">✉</span>
+            <div>
+              <div class="font-medium">Invitation Link Sent</div>
+              <div class="text-xs text-muted">Check your email at j***@example.com</div>
+            </div>
+          </div>
+          <p class="text-sm text-muted mb-md">Click the button below to simulate opening the invitation link and begin your Flex registration.</p>
+          <button class="btn btn-gold btn-block" onclick="openFlexRegistrationFromApp()">✉ Open Invitation Link</button>
+        </div>
+        <div class="success-actions">
+          <button class="btn btn-ghost" onclick="navigate('dashboard')">Back to Dashboard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FINANCING DENIED ═══ -->
+    <div id="view-financingDenied" class="view hidden">
+      <div class="financing-redirect">
+        <div class="fin-icon" style="background: var(--danger-bg); color: var(--danger);">✕</div>
+        <h1>Application Not Approved</h1>
+        <p class="text-muted">Unfortunately, we're unable to approve financing at this time. You can still book flights using other payment methods.</p>
+        <div class="mt-lg flex gap-md" style="justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="navigate('wizard')">Book with Other Payment</button>
+          <button class="btn btn-outline" onclick="showToast('Your broker has been notified.', 'success')">Contact Broker</button>
+          <button class="btn btn-ghost" onclick="navigate('dashboard')">Back to Dashboard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FLIGHT BOOKED CONFIRMATION (Section 7.5, B-4 email+SMS) ═══ -->
+    <div id="view-confirmation" class="view hidden">
+      <div class="success-view">
+        <div class="success-icon">✓</div>
+        <h1>Your Flight Has Been Booked!</h1>
+        <p>Your charter agreement has been signed and payment authorized. Your broker will finalize operational details.</p>
+        <div class="confirmation-delivery">✉ Confirmation sent to <strong>james@example.com</strong> and <strong>+1 (212) 555-0184</strong> via email & SMS</div>
+        <div class="card mt-lg mb-lg" style="text-align: left; max-width: 520px; margin-left: auto; margin-right: auto;">
+          <div class="card-header"><div class="card-title">Flight Summary</div></div>
+          <div class="review-row"><span class="label">Route</span><span>Teterboro (TEB) → Miami (MIA)</span></div>
+          <div class="review-row"><span class="label">Date</span><span>March 20, 2026</span></div>
+          <div class="review-row"><span class="label">Aircraft</span><span>Citation XLS+</span></div>
+          <div class="review-row"><span class="label">Operator</span><span>FlyAlliance (Part 135)</span></div>
+          <div class="review-row"><span class="label">Passengers</span><span>James Williams, Sarah Williams</span></div>
+          <div class="review-row"><span class="label">Payment Method</span><span>Visa ending in 4242</span></div>
+          <div class="review-row" style="border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 8px;"><span class="label">Booking Reference</span><span class="font-semibold" style="color: var(--gold-dark);">#JM-4821-BKD</span></div>
+        </div>
+        <div class="success-actions">
+          <button class="btn btn-gold" onclick="navigate('tripDetail')">View Trip</button>
+          <button class="btn btn-outline">⬇ Download Confirmation</button>
+          <button class="btn btn-ghost" onclick="showToast('Broker notified.', 'success')">💬 Contact Broker</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TRIPS LIST ═══ -->
+    <div id="view-trips" class="view hidden">
+      <div class="page-header"><h1>Your Trips</h1><p>Manage upcoming and review past journeys.</p></div>
+      <h3 class="mb-md" style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">Upcoming</h3>
+      <div class="card trip-list-card" onclick="navigate('tripDetail')"><div><div class="trip-route">Teterboro → Aspen</div><div class="trip-date">March 15, 2026 • Citation XLS+</div></div><div class="flex items-center gap-sm"><span class="badge badge-success">Confirmed</span><span style="color:var(--text-muted);">→</span></div></div>
+      <div class="card trip-list-card" onclick="navigate('tripDetail')"><div><div class="trip-route">Teterboro → Miami</div><div class="trip-date">March 20, 2026 • Pending</div></div><div class="flex items-center gap-sm"><span class="badge badge-warning">Pending</span><span style="color:var(--text-muted);">→</span></div></div>
+      <h3 class="mb-md mt-lg" style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">Past</h3>
+      <div class="card trip-list-card" style="opacity: 0.7;"><div><div class="trip-route">New York → London</div><div class="trip-date">January 8, 2026 • Global 7500</div></div><div class="flex items-center gap-sm"><span class="badge badge-neutral">Completed</span><span style="color:var(--text-muted);">→</span></div></div>
+    </div>
+
+    <!-- ═══ TRIP DETAIL (C-6 boarding credentials) ═══ -->
+    <div id="view-tripDetail" class="view hidden">
+      <div class="trip-summary-bar">
+        <div class="tsb-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/D-CFLY_Cessna_560XL_Citation_XLS%2B_C56X_c_n_560-6014_-_AHO_%2847319425611%29.jpg/200px-D-CFLY_Cessna_560XL_Citation_XLS%2B_C56X_c_n_560-6014_-_AHO_%2847319425611%29.jpg" alt="Citation XLS+"></div>
+        <div class="tsb-info"><div class="tsb-route">TEB → ASE • Citation XLS+</div><div class="tsb-detail">March 15, 2026 • Trip #JM-2847</div></div>
+        <span class="badge badge-success" style="font-size: 0.75rem; padding: 6px 16px;">Confirmed</span>
+      </div>
+      <div class="trip-brief">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Trip Brief</div></div>
+          <div class="brief-details">
+            <div class="detail-row"><span class="detail-label">Route</span><span>KTEB → KASE</span></div>
+            <div class="detail-row"><span class="detail-label">Aircraft</span><span>Citation XLS+ (N452JM)</span></div>
+            <div class="detail-row"><span class="detail-label">FBO Departure</span><span>Signature Aviation, TEB</span></div>
+            <div class="detail-row"><span class="detail-label">FBO Arrival</span><span>Atlantic Aviation, ASE</span></div>
+            <div class="detail-row"><span class="detail-label">Passengers</span><span>James Williams, Sarah Williams</span></div>
+            <div class="detail-row"><span class="detail-label">Luggage Limit</span><span>6 standard bags</span></div>
+            <div class="detail-row"><span class="detail-label">Catering</span><span>Premium meal service</span></div>
+            <div class="detail-row"><span class="detail-label">Ground Transport</span><span>SUV pickup at ASE</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="card trip-checklist mb-md">
+            <div class="card-header"><div class="card-title">Checklist</div></div>
+            <div class="checklist-item"><span class="checklist-icon done">✓</span> Contract signed</div>
+            <div class="checklist-item"><span class="checklist-icon done">✓</span> Payment cleared</div>
+            <div class="checklist-item"><span class="checklist-icon done">✓</span> Documents complete</div>
+            <div class="checklist-item"><span class="checklist-icon pending">◷</span> Operator confirmed</div>
+          </div>
+          <div class="boarding-card">
+            <div class="bc-label">Boarding Credentials</div>
+            <div class="bc-value mb-sm">Confirmation #JM-2847-BRD</div>
+            <div class="bc-label">FBO Check-In</div>
+            <div class="bc-value mb-sm">Signature Aviation, Teterboro</div>
+            <div class="bc-label">Arrive By</div>
+            <div class="bc-value">9:45 AM EST</div>
+          </div>
+        </div>
+      </div>
+      <!-- Share with Passengers Status -->
+      <div class="card mt-lg mb-lg">
+        <div class="card-header"><div class="card-title">Passenger Sharing Status</div><button class="btn btn-outline btn-sm" onclick="openModal('shareLinkModal')">🔗 Share with Passengers</button></div>
+        <div class="flex items-center justify-between" style="padding: 12px 0; border-bottom: 1px solid var(--border-light);"><div class="flex items-center gap-md"><div class="passenger-avatar" style="width: 32px; height: 32px; font-size: 0.6875rem; background: var(--gold); color: var(--white);">JW</div><div><div class="text-sm font-medium">James Williams</div><div class="text-xs text-muted">james@example.com</div></div></div><span class="badge badge-success">Documents Complete</span></div>
+        <div class="flex items-center justify-between" style="padding: 12px 0; border-bottom: 1px solid var(--border-light);"><div class="flex items-center gap-md"><div class="passenger-avatar" style="width: 32px; height: 32px; font-size: 0.6875rem; background: var(--navy-light); color: var(--white);">SW</div><div><div class="text-sm font-medium">Sarah Williams</div><div class="text-xs text-muted">sarah@example.com</div></div></div><span class="badge badge-info">Link Viewed</span></div>
+        <div class="flex items-center justify-between" style="padding: 12px 0;"><div class="flex items-center gap-md"><div class="passenger-avatar" style="width: 32px; height: 32px; font-size: 0.6875rem;">MJ</div><div><div class="text-sm font-medium">Michael Johnson</div><div class="text-xs text-muted">Invited via email</div></div></div><span class="badge badge-warning">Documents Pending</span></div>
+      </div>
+
+      <div class="trip-actions">
+        <button class="btn btn-outline" onclick="openModal('requestChangeModal')">📝 Request Change</button>
+        <button class="btn btn-outline" onclick="openModal('cateringModal')">🍽 Add Catering</button>
+        <button class="btn btn-outline" onclick="openModal('shareLinkModal')">🔗 Share Trip Link</button>
+        <button class="btn btn-outline">📎 Upload Document</button>
+        <button class="btn btn-ghost" onclick="showToast('Message sent to your broker.', 'success')">💬 Message Broker</button>
+      </div>
+    </div>
+
+    <!-- ═══ PASSENGERS ═══ -->
+    <div id="view-passengers" class="view hidden">
+      <div class="page-header flex justify-between items-center" style="flex-wrap: wrap; gap: 12px;">
+        <div><h1>Passengers</h1><p>Manage traveler profiles and documents.</p></div>
+        <div class="flex gap-sm"><button class="btn btn-outline" onclick="openModal('shareLinkModal')">🔗 Share Link</button><button class="btn btn-primary" onclick="openAddPassenger()">+ Add Passenger</button></div>
+      </div>
+      <div class="passenger-list">
+        <div class="passenger-row"><div class="passenger-info"><div class="passenger-avatar" style="background: var(--gold); color: var(--white);">JW</div><div><div class="font-medium">James Williams</div><div class="text-xs text-muted">US Passport • Exp 2029 • <span class="badge badge-success" style="font-size: 0.625rem;">Complete</span></div></div></div><div class="passenger-actions"><button class="btn btn-ghost btn-sm" onclick="editPassenger('James','Williams','1978-06-15','United States','2029-04-20')">Edit</button><button class="btn btn-ghost btn-sm">Upload</button><button class="btn btn-ghost btn-sm" onclick="openModal('shareLinkModal')">Send Link</button></div></div>
+        <div class="passenger-row"><div class="passenger-info"><div class="passenger-avatar" style="background: var(--navy-light); color: var(--white);">SW</div><div><div class="font-medium">Sarah Williams</div><div class="text-xs text-muted">US Passport • <span style="color: var(--warning);">Exp in 11 months</span> • <span class="badge badge-warning" style="font-size: 0.625rem;">Expiring</span></div></div></div><div class="passenger-actions"><button class="btn btn-ghost btn-sm" onclick="editPassenger('Sarah','Williams','1982-11-03','United States','2027-01-12')">Edit</button><button class="btn btn-ghost btn-sm">Upload</button><button class="btn btn-ghost btn-sm" onclick="openModal('shareLinkModal')">Send Link</button></div></div>
+        <div class="passenger-row"><div class="passenger-info"><div class="passenger-avatar">MJ</div><div><div class="font-medium">Michael Johnson</div><div class="text-xs text-muted">US Passport • Exp 2028 • <span class="badge badge-neutral" style="font-size: 0.625rem;">Missing DL</span></div></div></div><div class="passenger-actions"><button class="btn btn-ghost btn-sm" onclick="editPassenger('Michael','Johnson','1985-03-22','United States','2028-09-05')">Edit</button><button class="btn btn-ghost btn-sm">Upload</button><button class="btn btn-ghost btn-sm" onclick="openModal('shareLinkModal')">Send Link</button><button class="btn btn-ghost btn-sm" style="color: var(--danger);" onclick="showToast('Passenger removed.', 'warning')">Delete</button></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ DOCUMENTS ═══ -->
+    <div id="view-documents" class="view hidden">
+      <div class="page-header"><h1>Documents</h1><p>All your contracts, IDs, invoices, and itineraries in one place.</p></div>
+      <div class="tabs" id="docTabs">
+        <button class="tab-btn active" onclick="switchDocTab(this, 'all')">All</button>
+        <button class="tab-btn" onclick="switchDocTab(this, 'broker')">Contracts with Broker</button>
+        <button class="tab-btn" onclick="switchDocTab(this, 'financing')">Contracts for Financing</button>
+        <button class="tab-btn" onclick="switchDocTab(this, 'id')">Passenger IDs</button>
+        <button class="tab-btn" onclick="switchDocTab(this, 'invoice')">Invoices</button>
+      </div>
+      <!-- Filters -->
+      <div class="flex gap-sm mb-md" style="flex-wrap: wrap;">
+        <select class="form-select" id="docFilterTrip" onchange="filterDocs()" style="max-width: 180px; padding: 6px 10px; font-size: 0.8125rem;"><option value="all">All Trips</option><option value="TEB → ASE">TEB → ASE (Mar 15)</option><option value="TEB → MIA">TEB → MIA (Mar 20)</option></select>
+        <select class="form-select" id="docFilterPassenger" onchange="filterDocs()" style="max-width: 180px; padding: 6px 10px; font-size: 0.8125rem;"><option value="all">All Passengers</option><option value="James Williams">James Williams</option><option value="Sarah Williams">Sarah Williams</option></select>
+        <select class="form-select" id="docFilterDate" onchange="filterDocs()" style="max-width: 160px; padding: 6px 10px; font-size: 0.8125rem;"><option value="all">All Dates</option><option value="30">Last 30 Days</option><option value="90">Last 90 Days</option></select>
+      </div>
+      <div class="card" style="padding: 0; overflow-x: auto;"><table class="doc-table" id="docTable"><thead><tr><th>Document</th><th>Type</th><th>Trip</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>
+        <tr data-type="broker" data-trip="TEB → ASE" data-passenger="" data-date="2026-02-14"><td class="font-medium">Charter Agreement JMV-2026-4821</td><td><span class="badge badge-neutral">Contract</span></td><td>TEB → ASE</td><td>Feb 14, 2026</td><td><span class="badge badge-success">Signed</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        <tr data-type="broker" data-trip="TEB → MIA" data-passenger="" data-date="2026-02-20"><td class="font-medium">Charter Agreement JMV-2026-4935</td><td><span class="badge badge-neutral">Contract</span></td><td>TEB → MIA</td><td>Feb 20, 2026</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        <tr data-type="financing" data-trip="" data-passenger="" data-date="2026-02-10"><td class="font-medium">Financing Agreement</td><td><span class="badge badge-neutral">Financing</span></td><td>—</td><td>Feb 10, 2026</td><td><span class="badge badge-success">Signed</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        <tr data-type="id" data-trip="" data-passenger="James Williams" data-date="2026-02-10"><td class="font-medium">James Williams – Passport</td><td><span class="badge badge-neutral">ID</span></td><td>—</td><td>Feb 10, 2026</td><td><span class="badge badge-success">Valid</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        <tr data-type="id" data-trip="" data-passenger="Sarah Williams" data-date="2026-02-10"><td class="font-medium">Sarah Williams – Passport</td><td><span class="badge badge-neutral">ID</span></td><td>—</td><td>Feb 10, 2026</td><td><span class="badge badge-warning">Expiring</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        <tr data-type="invoice" data-trip="TEB → ASE" data-passenger="" data-date="2026-02-14"><td class="font-medium">Invoice #INV-8421</td><td><span class="badge badge-neutral">Invoice</span></td><td>TEB → ASE</td><td>Feb 14, 2026</td><td><span class="badge badge-success">Paid</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        <tr data-type="invoice" data-trip="TEB → MIA" data-passenger="" data-date="2026-02-20"><td class="font-medium">Invoice #INV-8422</td><td><span class="badge badge-neutral">Invoice</span></td><td>TEB → MIA</td><td>Feb 20, 2026</td><td><span class="badge badge-warning">Pending</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        <tr data-type="id" data-trip="" data-passenger="James Williams" data-date="2026-02-10"><td class="font-medium">James Williams – Driver's License</td><td><span class="badge badge-neutral">ID</span></td><td>—</td><td>Feb 10, 2026</td><td><span class="badge badge-success">Valid</span></td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+      </tbody></table></div>
+      <!-- Empty state when filters match nothing -->
+      <div id="docEmpty" class="empty-state hidden" style="padding: 40px 24px;">
+        <div class="empty-icon">📄</div>
+        <p>No documents match your current filters.</p>
+        <button class="btn btn-outline btn-sm mt-md" onclick="resetDocFilters()">Clear Filters</button>
+      </div>
+    </div>
+
+    <!-- ═══ FINANCING – Section 12 ═══ -->
+    <div id="view-financing" class="view hidden">
+      <div class="page-header"><h1>Financing</h1><p id="finPageDesc">Manage your financing account, fund requests, and repayment.</p></div>
+
+      <!-- Prototype: Toggle financing state -->
+      <div style="margin-bottom: 20px; padding: 12px 16px; background: var(--warning-bg); border: 1px solid rgba(245,158,11,0.2); border-radius: var(--radius); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <span class="text-sm font-medium" style="color: var(--warning);">⚙ Prototype: Toggle financing state</span>
+        <div class="flex gap-sm">
+          <button class="btn btn-sm btn-outline" id="finToggleNotReg" onclick="setFinancingState(false)">Not Registered</button>
+          <button class="btn btn-sm btn-gold" id="finToggleApproved" onclick="setFinancingState(true)">Registered & Approved</button>
+        </div>
+      </div>
+
+      <!-- 12.0 Not Registered State -->
+      <div id="finNotRegisteredState" class="hidden">
+        <div class="card mb-lg" style="text-align: center; padding: 48px 32px;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--info-bg); color: var(--info); display: inline-flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 24px;">🏦</div>
+          <h2 style="margin-bottom: 12px;">Finance Your Flights</h2>
+          <p class="text-muted" style="max-width: 420px; margin: 0 auto 24px;">Get pre-qualified for flexible financing and fly now, pay over time. Our financing facility lets you request funds for any charter booked through ETA Jets.</p>
+          <div class="financing-edu" style="text-align: left; max-width: 420px; margin: 0 auto 24px;">
+            <h4>How It Works</h4>
+            <p>• Register with Alex underwriting system for credit assessment</p>
+            <p>• Get approved for a revolving credit line</p>
+            <p>• Register in Flex to activate your financing account</p>
+            <p>• Request funds for flights directly from your account</p>
+          </div>
+          <div class="card card-flat" style="text-align: left; max-width: 420px; margin: 0 auto 24px; background: var(--surface); padding: 16px;">
+            <div class="card-title mb-md" style="font-size: 0.875rem;">Eligibility</div>
+            <div class="kyc-status-item"><span style="color: var(--text-muted);">○</span> Valid government-issued ID</div>
+            <div class="kyc-status-item"><span style="color: var(--text-muted);">○</span> Bank account for verification via Plaid</div>
+            <div class="kyc-status-item"><span style="color: var(--text-muted);">○</span> Bank statements (last 3 months)</div>
+          </div>
+          <button class="btn btn-gold btn-lg" onclick="navigate('financingApply')">Request Financing</button>
+        </div>
+      </div>
+
+      <!-- 12.1 Registered & Approved State -->
+      <div id="finApprovedState">
+
+      <!-- Financing Overview (enrolled state) -->
+      <div class="balance-card" style="margin-bottom: 16px;">
+        <div class="flex justify-between items-center" style="flex-wrap: wrap; gap: 12px;">
+          <div>
+            <div class="balance-label">Available Credit</div>
+            <div class="balance-amount">$187,500.00</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="balance-label">Total Credit Line</div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 1.25rem; font-weight: 600;">$250,000.00</div>
+          </div>
+        </div>
+        <div style="margin-top: 16px; display: flex; gap: 20px; font-size: 0.8125rem; opacity: 0.8; flex-wrap: wrap;">
+          <span>Status: <strong style="color: var(--gold-light);">Active</strong></span>
+          <span>Next Payment: <strong>$4,167 on Mar 15</strong></span>
+        </div>
+      </div>
+
+      <!-- Financing Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchFinTab(this, 'finOverview')">Overview</button>
+        <button class="tab-btn" onclick="switchFinTab(this, 'finTransactions')">Transactions</button>
+        <button class="tab-btn" onclick="switchFinTab(this, 'finRepayment')">Repayment</button>
+        <button class="tab-btn" onclick="switchFinTab(this, 'finStatements')">Statements</button>
+        <button class="tab-btn" onclick="switchFinTab(this, 'finFundRequests')">Fund Requests</button>
+      </div>
+
+      <!-- 12.2 Account Details (Overview Tab) -->
+      <div id="finOverview">
+        <div class="card mb-lg">
+          <div class="card-header"><div class="card-title">Account Details</div></div>
+          <div class="review-row"><span class="label">Financing Account</span><span>FIN-00482917</span></div>
+          <div class="review-row"><span class="label">Account Type</span><span>Consumer</span></div>
+          <div class="review-row"><span class="label">Enrollment Date</span><span>February 10, 2026</span></div>
+          <div class="review-row"><span class="label">Credit Terms</span><span>12-month revolving, 8.9% APR</span></div>
+          <div class="review-row"><span class="label">Total Used</span><span>$62,500.00</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Quick Actions</div></div>
+          <div class="flex gap-sm" style="flex-wrap: wrap;">
+            <button class="btn btn-gold" onclick="openModal('fundRequestModal')">Request Funds for Flight</button>
+            <button class="btn btn-outline" onclick="showToast('Payment portal opening...', 'success')">Make a Payment</button>
+            <button class="btn btn-ghost">View Terms & Conditions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12.3 Transaction History -->
+      <div id="finTransactions" class="hidden">
+        <div class="card" style="padding: 0; overflow-x: auto;">
+          <table class="ledger-table"><thead><tr><th>Date</th><th>Description</th><th>Credit</th><th>Debit</th><th>Balance</th><th>Trip</th></tr></thead><tbody>
+            <tr><td>Feb 18</td><td>Fund disbursement – TEB → MIA</td><td>—</td><td class="debit">−$38,500</td><td>$187,500</td><td><a href="#" onclick="navigate('tripDetail'); return false;">QT-4821</a></td></tr>
+            <tr><td>Feb 15</td><td>Monthly repayment</td><td class="credit">+$4,167</td><td>—</td><td>$226,000</td><td>—</td></tr>
+            <tr><td>Feb 10</td><td>Fund disbursement – TEB → ASE</td><td>—</td><td class="debit">−$24,000</td><td>$221,833</td><td><a href="#" onclick="navigate('tripDetail'); return false;">JM-2847</a></td></tr>
+            <tr><td>Feb 1</td><td>Financing account activated</td><td class="credit">+$250,000</td><td>—</td><td>$250,000</td><td>—</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- 12.4 Repayment Schedule -->
+      <div id="finRepayment" class="hidden">
+        <div class="card mb-lg">
+          <div class="card-header"><div class="card-title">Upcoming Payments</div><button class="btn btn-gold btn-sm" onclick="showToast('Payment portal opening...', 'success')">Make a Payment</button></div>
+          <div class="flex items-center justify-between" style="padding: 14px 0; border-bottom: 1px solid var(--border-light);"><div><div class="font-medium text-sm">March 15, 2026</div><div class="text-xs text-muted">Monthly repayment</div></div><div class="flex items-center gap-sm"><span class="font-semibold">$4,167.00</span><span class="badge badge-warning">Upcoming</span></div></div>
+          <div class="flex items-center justify-between" style="padding: 14px 0; border-bottom: 1px solid var(--border-light);"><div><div class="font-medium text-sm">April 15, 2026</div><div class="text-xs text-muted">Monthly repayment</div></div><div class="flex items-center gap-sm"><span class="font-semibold">$4,167.00</span><span class="badge badge-neutral">Scheduled</span></div></div>
+          <div class="flex items-center justify-between" style="padding: 14px 0; border-bottom: 1px solid var(--border-light);"><div><div class="font-medium text-sm">May 15, 2026</div><div class="text-xs text-muted">Monthly repayment</div></div><div class="flex items-center gap-sm"><span class="font-semibold">$4,167.00</span><span class="badge badge-neutral">Scheduled</span></div></div>
+          <div class="flex items-center justify-between" style="padding: 14px 0;"><div><div class="font-medium text-sm">February 15, 2026</div><div class="text-xs text-muted">Monthly repayment</div></div><div class="flex items-center gap-sm"><span class="font-semibold">$4,167.00</span><span class="badge badge-success">Paid</span></div></div>
+        </div>
+      </div>
+
+      <!-- 12.5 Statements & Documents -->
+      <div id="finStatements" class="hidden">
+        <div class="card" style="padding: 0; overflow-x: auto;"><table class="doc-table"><thead><tr><th>Document</th><th>Type</th><th>Date</th><th></th></tr></thead><tbody>
+          <tr><td class="font-medium">February 2026 Statement</td><td><span class="badge badge-neutral">Statement</span></td><td>Feb 28, 2026</td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+          <tr><td class="font-medium">Financing Agreement</td><td><span class="badge badge-neutral">Contract</span></td><td>Feb 10, 2026</td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+          <tr><td class="font-medium">Terms & Conditions</td><td><span class="badge badge-neutral">Terms</span></td><td>Feb 10, 2026</td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+          <tr><td class="font-medium">Rate & Fee Disclosure</td><td><span class="badge badge-neutral">Disclosure</span></td><td>Feb 10, 2026</td><td><button class="btn btn-ghost btn-sm">⬇ Download</button></td></tr>
+        </tbody></table></div>
+      </div>
+
+      <!-- 12.6 Fund Requests -->
+      <div id="finFundRequests" class="hidden">
+        <div class="card mb-lg">
+          <div class="card-header"><div class="card-title">Fund Requests</div><button class="btn btn-gold btn-sm" onclick="openModal('fundRequestModal')">Request Funds</button></div>
+          <div class="flex items-center justify-between" style="padding: 14px 0; border-bottom: 1px solid var(--border-light);"><div><div class="font-medium text-sm">TEB → MIA – March 20, 2026</div><div class="text-xs text-muted">$38,500 requested • QT-4821</div></div><span class="badge badge-success">Disbursed</span></div>
+          <div class="flex items-center justify-between" style="padding: 14px 0; border-bottom: 1px solid var(--border-light);"><div><div class="font-medium text-sm">TEB → ASE – March 15, 2026</div><div class="text-xs text-muted">$24,000 requested • JM-2847</div></div><span class="badge badge-success">Disbursed</span></div>
+          <div class="flex items-center justify-between" style="padding: 14px 0;"><div><div class="font-medium text-sm">MIA → ASE – April 5, 2026</div><div class="text-xs text-muted">$42,000 requested • QT-4935</div></div><span class="badge badge-warning">Pending</span></div>
+        </div>
+      </div>
+
+      </div><!-- /finApprovedState -->
+    </div>
+
+    <!-- ═══ PROFILE ═══ -->
+    <div id="view-profile" class="view hidden">
+      <div class="page-header"><h1>Profile & Settings</h1><p>Manage your personal information and preferences.</p></div>
+      <div class="profile-sections">
+        <div class="profile-section"><h3>Personal Information</h3>
+          <div class="form-row"><div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" value="James"></div><div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" value="Williams"></div></div>
+          <div class="form-row"><div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" value="james@example.com"></div><div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" value="+1 (212) 555-0184"></div></div>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Profile updated.', 'success')">Save Changes</button>
+        </div>
+        <div class="profile-section"><h3>Company Information</h3>
+          <div class="form-row"><div class="form-group"><label class="form-label">Company Name</label><input type="text" class="form-input" value="Williams Capital Group"></div><div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" value="Managing Partner"></div></div>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Company info updated.', 'success')">Save Changes</button>
+        </div>
+        <div class="profile-section"><h3>Notification Preferences</h3>
+          <div class="flex items-center justify-between" style="padding: 10px 0; border-bottom: 1px solid var(--border-light);"><div><div class="text-sm font-medium">Quote Updates</div><div class="text-xs text-muted">Email & SMS when quotes are received or expiring</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          <div class="flex items-center justify-between" style="padding: 10px 0; border-bottom: 1px solid var(--border-light);"><div><div class="text-sm font-medium">Payment Confirmations</div><div class="text-xs text-muted">Receipts and payment alerts via email & SMS</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          <div class="flex items-center justify-between" style="padding: 10px 0; border-bottom: 1px solid var(--border-light);"><div><div class="text-sm font-medium">Trip Confirmations & Updates</div><div class="text-xs text-muted">Email & SMS for booking confirmations and changes</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          <div class="flex items-center justify-between" style="padding: 10px 0; border-bottom: 1px solid var(--border-light);"><div><div class="text-sm font-medium">Day-of Reminders</div><div class="text-xs text-muted">SMS reminders on departure day</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          <div class="flex items-center justify-between" style="padding: 10px 0; border-bottom: 1px solid var(--border-light);"><div><div class="text-sm font-medium">Financing Alerts</div><div class="text-xs text-muted">Application status, fund request updates, and repayment reminders</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+          <div class="flex items-center justify-between" style="padding: 10px 0;"><div><div class="text-sm font-medium">Operational Changes</div><div class="text-xs text-muted">Urgent SMS for schedule changes and disruptions</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+        </div>
+        <div class="profile-section"><h3>Roles & Permissions</h3>
+          <div class="flex items-center justify-between" style="padding: 10px 0; border-bottom: 1px solid var(--border-light);"><div><div class="text-sm font-medium">Your Role</div><div class="text-xs text-muted">Controls what you can access</div></div><span class="badge badge-gold">Principal</span></div>
+          <div style="padding: 12px 0; font-size: 0.8125rem; color: var(--text-secondary);">
+            <div class="mb-sm"><strong>Principal</strong> — Full access to all features including payments, documents, and account management.</div>
+            <div class="mb-sm"><strong>Assistant</strong> — Manage trips and documents; optional payment rights.</div>
+            <div class="mb-sm"><strong>Traveler</strong> — View trip details, upload own documents.</div>
+            <div><strong>Finance</strong> — Payments and invoices only.</div>
+          </div>
+        </div>
+        <div class="profile-section"><h3>Security</h3>
+          <div class="flex items-center justify-between"><div><div class="font-medium text-sm">Two-Factor Authentication (MFA)</div><div class="text-xs text-muted">Add extra security to your account</div></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+          <button class="btn btn-outline btn-sm mt-md">Change Password</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         BROKER ADMIN VIEWS (A-1 through A-8)
+         ═══════════════════════════════════════════════ -->
+
+    <!-- Broker Dashboard -->
+    <div id="view-brokerDash" class="view hidden">
+      <div class="welcome-section"><h1>Broker Dashboard</h1><p>Overview of requests, quotes, and client activity.</p></div>
+      <div class="broker-stats">
+        <div class="card stat-card"><div class="stat-num">5</div><div class="stat-label">New Requests</div></div>
+        <div class="card stat-card"><div class="stat-num">3</div><div class="stat-label">Active Quotes</div></div>
+        <div class="card stat-card"><div class="stat-num">2</div><div class="stat-label">Pending Finance</div></div>
+        <div class="card stat-card"><div class="stat-num">12</div><div class="stat-label">Total Clients</div></div>
+      </div>
+      <div class="card"><div class="card-header"><div class="card-title">Recent Requests</div></div>
+        <div class="broker-lead-card card" onclick="navigate('brokerPricing')"><div><div class="lead-client">James Williams</div><div class="lead-route">TEB → MIA • Mar 20 • Mid-Size • 2 pax</div></div><div><span class="badge badge-warning">Needs Pricing</span></div></div>
+        <div class="broker-lead-card card" onclick="navigate('brokerPricing')"><div><div class="lead-client">Robert Chen</div><div class="lead-route">LAX → LAS • Mar 25 • Light • 4 pax</div></div><div><span class="badge badge-warning">Needs Pricing</span></div></div>
+        <div class="broker-lead-card card"><div><div class="lead-client">Sarah Johnson</div><div class="lead-route">JFK → MIA • Apr 1 • Heavy • 8 pax</div></div><div><span class="badge badge-success">Quoted</span></div></div>
+      </div>
+    </div>
+
+    <!-- Broker Requests -->
+    <div id="view-brokerRequests" class="view hidden">
+      <div class="page-header"><h1>Flight Requests</h1><p>Incoming client requests awaiting pricing and quoting.</p></div>
+      <div class="card broker-lead-card" onclick="navigate('brokerPricing')"><div><div class="lead-client">James Williams</div><div class="lead-route">TEB → MIA • Mar 20, 2026 • Mid-Size • 2 passengers</div><div class="lead-time">Received 2 hours ago • Auto-assigned to you</div></div><div><span class="badge badge-warning">Needs Pricing</span></div></div>
+      <div class="card broker-lead-card" onclick="navigate('brokerPricing')"><div><div class="lead-client">Robert Chen</div><div class="lead-route">LAX → LAS • Mar 25, 2026 • Light • 4 passengers</div><div class="lead-time">Received 5 hours ago</div></div><div><span class="badge badge-warning">Needs Pricing</span></div></div>
+      <div class="card broker-lead-card"><div><div class="lead-client">Sarah Johnson</div><div class="lead-route">JFK → MIA • Apr 1, 2026 • Heavy • 8 passengers</div><div class="lead-time">Quoted yesterday</div></div><div><span class="badge badge-success">Quote Sent</span></div></div>
+      <div class="card broker-lead-card"><div><div class="lead-client">Michael Park</div><div class="lead-route">TEB → ASE • Apr 10, 2026 • Super Mid • 6 passengers</div><div class="lead-time">3 days ago</div></div><div><span class="badge badge-info">Accepted</span></div></div>
+    </div>
+
+    <!-- Broker Price & Quote -->
+    <div id="view-brokerPricing" class="view hidden">
+      <div class="page-header"><h1>Price & Publish Quote</h1><p>Enter pricing for the client's flight request.</p></div>
+      <div class="card mb-lg">
+        <div class="card-header"><div class="card-title">Request Details</div><span class="badge badge-warning">Needs Pricing</span></div>
+        <div class="review-row"><span class="label">Client</span><span>James Williams (james@example.com)</span></div>
+        <div class="review-row"><span class="label">Route</span><span>KTEB → KMIA</span></div>
+        <div class="review-row"><span class="label">Date</span><span>March 20, 2026 (Flexible ± 1h)</span></div>
+        <div class="review-row"><span class="label">Passengers</span><span>2 (James Williams, Sarah Williams)</span></div>
+        <div class="review-row"><span class="label">Jet Preference</span><span>Mid-Size</span></div>
+        <div class="review-row"><span class="label">Special</span><span>Pet (small dog)</span></div>
+      </div>
+      <div class="card mb-lg">
+        <h3 style="font-family: 'Inter', sans-serif; font-size: 0.9375rem; font-weight: 600; margin-bottom: 20px;">Aircraft Option 1</h3>
+        <div class="pricing-form-section">
+          <div class="form-row"><div class="form-group"><label class="form-label">Aircraft Model</label><input type="text" class="form-input" value="Citation XLS+"></div><div class="form-group"><label class="form-label">Operator</label><input type="text" class="form-input" value="FlyAlliance"></div></div>
+          <div class="form-row"><div class="form-group"><label class="form-label">Base Price ($)</label><input type="number" class="form-input" value="32000"></div><div class="form-group"><label class="form-label">Repositioning ($)</label><input type="number" class="form-input" value="3500"></div></div>
+          <div class="form-row"><div class="form-group"><label class="form-label">Taxes & Fees ($)</label><input type="number" class="form-input" value="3000"></div><div class="form-group"><label class="form-label">Total ($)</label><input type="number" class="form-input" value="38500" style="font-weight:600;"></div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm mt-sm">+ Add Another Aircraft Option</button>
+      </div>
+      <div class="flex gap-md">
+        <button class="btn btn-gold btn-lg" onclick="showToast('Quote published and sent to client via email & SMS.', 'success')">Publish Quote to Client</button>
+        <button class="btn btn-outline" onclick="showToast('Draft saved.', 'success')">Save Draft</button>
+      </div>
+    </div>
+
+    <!-- Broker Clients -->
+    <div id="view-brokerClients" class="view hidden">
+      <div class="page-header"><h1>Client Management</h1><p>View and manage all client profiles.</p></div>
+      <div class="passenger-list">
+        <div class="passenger-row"><div class="passenger-info"><div class="passenger-avatar" style="background: var(--gold); color: var(--white);">JW</div><div><div class="font-medium">James Williams</div><div class="text-xs text-muted">james@example.com • 3 trips • Financing: Approved</div></div></div><div class="passenger-actions"><button class="btn btn-ghost btn-sm">View</button><button class="btn btn-ghost btn-sm">Enter Data</button></div></div>
+        <div class="passenger-row"><div class="passenger-info"><div class="passenger-avatar" style="background: var(--navy-light); color: var(--white);">RC</div><div><div class="font-medium">Robert Chen</div><div class="text-xs text-muted">robert@chen.com • 1 trip • Financing: N/A</div></div></div><div class="passenger-actions"><button class="btn btn-ghost btn-sm">View</button><button class="btn btn-ghost btn-sm">Enter Data</button></div></div>
+        <div class="passenger-row"><div class="passenger-info"><div class="passenger-avatar">SJ</div><div><div class="font-medium">Sarah Johnson</div><div class="text-xs text-muted">sarah@johnson.com • 0 trips • New client</div></div></div><div class="passenger-actions"><button class="btn btn-ghost btn-sm">View</button><button class="btn btn-ghost btn-sm">Enter Data</button></div></div>
+      </div>
+    </div>
+
+    <!-- Broker Financing Tracker -->
+    <div id="view-brokerFinancing" class="view hidden">
+      <div class="page-header"><h1>Financing Tracker</h1><p>Track clients who have applied for or are awaiting financing.</p></div>
+      <div class="card" style="padding: 0; overflow-x: auto;"><table class="doc-table"><thead><tr><th>Client</th><th>Status</th><th>Amount</th><th>Applied</th><th>Actions</th></tr></thead><tbody>
+        <tr><td class="font-medium">James Williams</td><td><span class="badge badge-success">Approved</span></td><td>$250,000</td><td>Feb 10, 2026</td><td><button class="btn btn-ghost btn-sm">Details</button></td></tr>
+        <tr><td class="font-medium">Robert Chen</td><td><span class="badge badge-warning">Under Review</span></td><td>$100,000</td><td>Feb 17, 2026</td><td><button class="btn btn-ghost btn-sm">Details</button></td></tr>
+        <tr><td class="font-medium">Laura Davis</td><td><span class="badge badge-danger">Denied</span></td><td>$75,000</td><td>Feb 5, 2026</td><td><button class="btn btn-ghost btn-sm">Details</button></td></tr>
+      </tbody></table></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Add Passenger Modal -->
+<div class="modal-overlay" id="addPassengerModal"><div class="modal">
+  <div class="modal-header"><h2 id="paxModalTitle">Add Passenger</h2><button class="modal-close" onclick="closeModal('addPassengerModal')">✕</button></div>
+  <div class="form-row"><div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" id="paxFirstName" placeholder="Legal first name"></div><div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" id="paxLastName" placeholder="Legal last name"></div></div>
+  <div class="form-row"><div class="form-group"><label class="form-label">Date of Birth</label><input type="date" class="form-input" id="paxDob"></div><div class="form-group"><label class="form-label">Citizenship</label><select class="form-select" id="paxCitizenship"><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="Canada">Canada</option><option value="Other">Other</option></select></div></div>
+  <div class="form-group"><label class="form-label">Passport Expiry Date</label><input type="date" class="form-input" id="paxPassportExp" style="max-width: 220px;"></div>
+  <div class="form-group"><label class="form-label">Upload Document</label><div style="border: 2px dashed var(--border); border-radius: var(--radius); padding: 32px; text-align: center; cursor: pointer; color: var(--text-muted);" onclick="showToast('File picker would open.', 'success')"><div style="font-size: 2rem; margin-bottom: 8px;">📎</div><p class="text-sm">Drag & drop passport or ID, or click to browse</p><p class="text-xs text-muted mt-sm">PDF, JPG, PNG up to 10MB</p></div></div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('addPassengerModal')">Cancel</button><button class="btn btn-primary" id="paxSaveBtn" onclick="closeModal('addPassengerModal'); showToast(document.getElementById('paxModalTitle').textContent === 'Edit Passenger' ? 'Passenger updated.' : 'Passenger added.', 'success')">Save Passenger</button></div>
+</div></div>
+
+<!-- Share Link Modal (B-10) -->
+<div class="modal-overlay" id="shareLinkModal"><div class="modal">
+  <div class="modal-header"><h2>Share with Passenger</h2><button class="modal-close" onclick="closeModal('shareLinkModal')">✕</button></div>
+  <p class="text-sm text-muted mb-md">Send a secure link to a co-passenger so they can upload their own documents (passport, driver's license).</p>
+  <div class="form-group"><label class="form-label">Recipient Email</label><input type="email" class="form-input" placeholder="copilot@example.com"></div>
+  <div class="form-group"><label class="form-label">Recipient Phone (optional)</label><input type="tel" class="form-input" placeholder="+1 (555) 000-0000"></div>
+  <div class="form-group"><label class="form-label">Message (optional)</label><textarea class="form-textarea" rows="2" placeholder="Hi, please upload your travel documents for our upcoming flight."></textarea></div>
+  <div class="card card-flat" style="background: var(--surface); padding: 14px; font-size: 0.8125rem;">
+    <div class="font-medium mb-sm">Link Preview</div>
+    <div class="text-muted">https://portal.etajets.com/invite/abc123...</div>
+    <div class="text-xs text-muted mt-sm">Recipient can upload: Passport, Driver's License, Plaid verification</div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('shareLinkModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('shareLinkModal'); showToast('Invitation sent via email & SMS.', 'success')">Send Invite</button></div>
+</div></div>
+
+<!-- Compare Aircraft Modal -->
+<div class="modal-overlay" id="compareModal"><div class="modal modal-lg">
+  <div class="modal-header"><h2>Compare Aircraft</h2><button class="modal-close" onclick="closeModal('compareModal')">✕</button></div>
+  <div style="overflow-x: auto;"><table class="compare-table"><thead><tr><th>Feature</th><th>Citation XLS+</th><th>Challenger 350</th></tr></thead><tbody>
+    <tr><td>Seats</td><td>8</td><td>10</td></tr><tr><td>Range</td><td>2,100 nm</td><td>3,200 nm</td></tr><tr><td>Cabin Class</td><td>Mid</td><td>Super Mid</td></tr><tr><td>Luggage</td><td>6 bags</td><td>10 bags</td></tr><tr><td>Wi-Fi</td><td>✓</td><td>✓</td></tr><tr><td>Pet Policy</td><td>Allowed</td><td>Allowed</td></tr><tr><td>Cancellation</td><td>Free 72h</td><td>Free 48h</td></tr><tr><td><strong>Price</strong></td><td><strong>$38,500</strong></td><td><strong>$52,800</strong></td></tr>
+  </tbody></table></div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('compareModal')">Close</button></div>
+</div></div>
+
+<!-- Decline Quote Modal -->
+<div class="modal-overlay" id="declineModal"><div class="modal">
+  <div class="modal-header"><h2>Decline Quote</h2><button class="modal-close" onclick="closeModal('declineModal')">✕</button></div>
+  <p class="text-sm text-muted mb-md">Let us know why so we can better serve you next time.</p>
+  <div class="form-group"><label class="form-label">Reason</label><select class="form-select"><option>Price too high</option><option>Changed travel plans</option><option>Aircraft doesn't meet needs</option><option>Found alternative</option><option>Other</option></select></div>
+  <div class="form-group"><label class="form-label">Additional Comments</label><textarea class="form-textarea" rows="3" placeholder="Tell us more…"></textarea></div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('declineModal')">Cancel</button><button class="btn btn-danger" onclick="closeModal('declineModal'); showToast('Quote declined. Broker notified.', 'warning')">Decline Quote</button></div>
+</div></div>
+
+<!-- Request Change Modal -->
+<div class="modal-overlay" id="requestChangeModal"><div class="modal">
+  <div class="modal-header"><h2>Request a Change</h2><button class="modal-close" onclick="closeModal('requestChangeModal')">✕</button></div>
+  <div class="form-group"><label class="form-label">Change Type</label><select class="form-select"><option>Time Change</option><option>Passenger Change</option><option>Catering Change</option><option>Other</option></select></div>
+  <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" rows="4" placeholder="Describe the change…"></textarea></div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('requestChangeModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('requestChangeModal'); showToast('Change request submitted.', 'success')">Submit</button></div>
+</div></div>
+
+<!-- Fund Request Modal -->
+<div class="modal-overlay" id="fundRequestModal"><div class="modal">
+  <div class="modal-header"><h2>Request Funds for Flight</h2><button class="modal-close" onclick="closeModal('fundRequestModal')">✕</button></div>
+  <p class="text-sm text-muted mb-md">Request financing funds for a specific flight.</p>
+  <div class="form-group"><label class="form-label">Select Trip / Quote</label><select class="form-select"><option>QT-4935 — MIA → ASE (Apr 5, 2026)</option><option>New Flight — Enter manually</option></select></div>
+  <div class="form-group"><label class="form-label">Amount Requested</label><input type="text" class="form-input" value="$42,000" style="max-width: 200px;"></div>
+  <div class="review-row"><span class="label">Available Credit</span><span class="font-semibold" style="color: var(--success);">$187,500.00</span></div>
+  <div class="review-row"><span class="label">After This Request</span><span>$145,500.00</span></div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('fundRequestModal')">Cancel</button><button class="btn btn-gold" onclick="closeModal('fundRequestModal'); showToast('Fund request submitted. Processing...', 'success')">Request Funds</button></div>
+</div></div>
+
+<!-- Catering Modal -->
+<div class="modal-overlay" id="cateringModal"><div class="modal">
+  <div class="modal-header"><h2>Catering Preferences</h2><button class="modal-close" onclick="closeModal('cateringModal')">✕</button></div>
+  <p class="text-xs text-muted mb-md">⏱ Catering cutoff: <strong>March 13 at 6:00 PM</strong></p>
+  <div class="catering-form">
+    <label class="form-label">Meal Style</label>
+    <div class="meal-grid mb-md"><div class="meal-card" onclick="selectMeal(this)"><div class="meal-icon">🥗</div><div class="meal-label">Light</div></div><div class="meal-card selected" onclick="selectMeal(this)"><div class="meal-icon">🍽</div><div class="meal-label">Standard</div></div><div class="meal-card" onclick="selectMeal(this)"><div class="meal-icon">🥂</div><div class="meal-label">Premium</div></div></div>
+    <div class="form-group"><label class="form-label">Dietary Restrictions</label><div class="chip-group"><span class="chip" onclick="toggleChip(this)">Vegetarian</span><span class="chip" onclick="toggleChip(this)">Vegan</span><span class="chip" onclick="toggleChip(this)">Gluten-free</span><span class="chip" onclick="toggleChip(this)">Kosher</span><span class="chip" onclick="toggleChip(this)">Nut-free</span></div></div>
+    <div class="form-group"><label class="form-label">Beverage Preferences</label><input type="text" class="form-input" placeholder="e.g., Sparkling water, champagne…"></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('cateringModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('cateringModal'); showToast('Catering request submitted.', 'success')">Submit</button></div>
+</div></div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- JAVASCRIPT -->
+<script>
+(function() {
+  'use strict';
+  let currentView = 'dashboard';
+  let currentWizardStep = 1;
+  let legCount = 1;
+  let isBrokerMode = false;
+
+  // Login
+  window.switchLoginTab = function(el, mode) {
+    document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    isBrokerMode = mode === 'broker';
+  };
+
+  window.doLogin = function() {
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('appShell').classList.add('active');
+    if (isBrokerMode) {
+      document.getElementById('clientNav').classList.add('hidden');
+      document.getElementById('brokerNav').classList.remove('hidden');
+      document.getElementById('topNewTrip').style.display = 'none';
+      document.getElementById('avatarInitials').textContent = 'JM';
+      document.getElementById('avatarNameText').textContent = 'Jay M.';
+      navigate('brokerDash');
+    } else {
+      document.getElementById('clientNav').classList.remove('hidden');
+      document.getElementById('brokerNav').classList.add('hidden');
+      document.getElementById('topNewTrip').style.display = '';
+      document.getElementById('avatarInitials').textContent = 'JW';
+      document.getElementById('avatarNameText').textContent = 'James W.';
+      navigate('dashboard');
+    }
+  };
+
+  window.doLogout = function() {
+    document.getElementById('appShell').classList.remove('active');
+    document.getElementById('loginView').style.display = 'flex';
+    document.getElementById('consumerRegistrationView').style.display = 'none';
+    document.getElementById('alreadyRegisteredView').style.display = 'none';
+    closeMenus();
+  };
+
+  // Navigation
+  window.navigate = function(view) {
+    document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+    var target = document.getElementById('view-' + view);
+    if (target) { target.classList.remove('hidden'); currentView = view; }
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    var navItem = document.querySelector('.nav-item[data-view="' + view + '"]');
+    if (navItem) navItem.classList.add('active');
+    if (view === 'wizard') { currentWizardStep = 1; updateWizardUI(); }
+    if (view === 'confirmBook') { currentBookStep = 2; bookStepNext(2); }
+    closeMenus();
+    window.scrollTo(0, 0);
+  };
+
+  // Wizard (3 steps: Trip Details → Passengers → Submit)
+  window.wizardNext = function(step) { currentWizardStep = step; updateWizardUI(); window.scrollTo(0, 0); };
+  function updateWizardUI() {
+    for (var i = 1; i <= 3; i++) {
+      var stepEl = document.getElementById('wizardStep' + i);
+      var progStep = document.querySelector('.wizard-step[data-step="' + i + '"]');
+      if (stepEl) stepEl.classList.toggle('hidden', i !== currentWizardStep);
+      if (progStep) { progStep.classList.remove('active', 'completed'); if (i === currentWizardStep) progStep.classList.add('active'); else if (i < currentWizardStep) progStep.classList.add('completed'); }
+    }
+    document.querySelectorAll('#view-wizard .wizard-step-line').forEach(function(line, idx) { line.classList.toggle('completed', idx < currentWizardStep - 1); });
+  }
+  window.addLeg = function() {
+    legCount++;
+    document.getElementById('additionalLegs').insertAdjacentHTML('beforeend',
+      '<div class="leg-section"><div class="leg-header"><h3>Leg ' + legCount + '</h3><button class="btn btn-ghost btn-sm" onclick="this.closest(\'.leg-section\').remove()" style="color:var(--danger);">Remove</button></div><div class="form-row"><div class="form-group"><label class="form-label">From</label><input type="text" class="form-input" placeholder="Search airport…"></div><div class="form-group"><label class="form-label">To</label><input type="text" class="form-input" placeholder="Search airport…"></div></div><div class="form-row"><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input"></div><div class="form-group"><label class="form-label">Time</label><select class="form-select"><option>Flexible ± 1h</option><option>Exact Time</option><option>Morning</option><option>Afternoon</option></select></div></div></div>');
+  };
+  window.submitRequest = function() {
+    if (!document.getElementById('confirmDetailsCheck').checked) { showToast('Please confirm all details are correct.', 'warning'); return; }
+    showToast('Trip request submitted! Your broker will prepare quotes.', 'success');
+    setTimeout(function() { navigate('tripSubmitted'); }, 1500);
+  };
+
+  // Selections
+  window.toggleChip = function(el) { el.classList.toggle('selected'); };
+  window.togglePassenger = function(el) {
+    el.classList.toggle('selected');
+    var avatar = el.querySelector('.passenger-avatar');
+    if (el.classList.contains('selected')) { avatar.style.background = 'var(--gold)'; avatar.style.color = 'var(--white)'; }
+    else { avatar.style.background = ''; avatar.style.color = ''; }
+  };
+  // Legacy selectPayment kept for backward compat
+  window.selectPayment = function(el, type) {
+    document.querySelectorAll('.payment-option').forEach(function(opt) { opt.classList.remove('selected'); opt.querySelector('input[type="radio"]').checked = false; });
+    el.classList.add('selected'); el.querySelector('input[type="radio"]').checked = true;
+    var fi = document.getElementById('financingInfo');
+    if (fi) fi.classList.toggle('hidden', type !== 'financing');
+  };
+  window.selectAircraft = function(card) {
+    document.querySelectorAll('.aircraft-card').forEach(function(c) { c.classList.remove('selected-aircraft'); });
+    card.classList.add('selected-aircraft');
+  };
+  window.selectAircraftAndScroll = function(idx) {
+    var cards = document.querySelectorAll('.aircraft-card');
+    cards.forEach(function(c) { c.classList.remove('selected-aircraft'); });
+    if (cards[idx]) cards[idx].classList.add('selected-aircraft');
+    document.querySelector('.quote-actions').scrollIntoView({ behavior: 'smooth' });
+  };
+  window.selectMeal = function(el) { document.querySelectorAll('.meal-card').forEach(function(c) { c.classList.remove('selected'); }); el.classList.add('selected'); };
+  window.togglePriceDrawer = function() { var d = document.getElementById('priceDrawer'); d.classList.toggle('open'); document.getElementById('drawerArrow').textContent = d.classList.contains('open') ? '▴' : '▾'; };
+  window.copyText = function(text) { navigator.clipboard.writeText(text).then(function() { showToast('Copied to clipboard.', 'success'); }).catch(function() { showToast('Copied: ' + text, 'success'); }); };
+
+  // Quote Acceptance Sub-Steps (Select → Sign → Pay)
+  var currentBookStep = 2;
+  window.bookStepNext = function(step) {
+    currentBookStep = step;
+    var step2 = document.getElementById('bookStep2');
+    var step3 = document.getElementById('bookStep3');
+    if (step2) step2.classList.toggle('hidden', step !== 2);
+    if (step3) step3.classList.toggle('hidden', step !== 3);
+    document.querySelectorAll('[data-bstep]').forEach(function(el) {
+      var s = parseInt(el.getAttribute('data-bstep'));
+      el.classList.remove('active', 'completed');
+      if (s === step) el.classList.add('active');
+      else if (s < step) el.classList.add('completed');
+    });
+    var bline1 = document.getElementById('bline1');
+    var bline2 = document.getElementById('bline2');
+    if (bline1) bline1.classList.toggle('completed', step > 1);
+    if (bline2) bline2.classList.toggle('completed', step > 2);
+    window.scrollTo(0, 0);
+  };
+  window.completeBooking = function() {
+    showToast('Booking confirmed!', 'success');
+    setTimeout(function() { navigate('confirmation'); }, 1200);
+  };
+  var payFlexRegistered = true;
+  var selectedPayType = 'card';
+
+  window.selectPaymentMethod = function(el, type) {
+    selectedPayType = type;
+    document.querySelectorAll('#bookStep3 .payment-option').forEach(function(opt) { opt.classList.remove('selected'); opt.querySelector('input[type="radio"]').checked = false; });
+    el.classList.add('selected'); el.querySelector('input[type="radio"]').checked = true;
+    ['payCard', 'payWire', 'payFOA', 'payFlex'].forEach(function(id) { document.getElementById(id).classList.add('hidden'); });
+    var map = { card: 'payCard', wire: 'payWire', foa: 'payFOA', flex: 'payFlex' };
+    if (map[type]) document.getElementById(map[type]).classList.remove('hidden');
+    updatePaymentFooterBtn();
+  };
+
+  function updatePaymentFooterBtn() {
+    var btnComplete = document.getElementById('btnCompletePayment');
+    var btnRequest = document.getElementById('btnRequestFinancing');
+    if (selectedPayType === 'flex' && !payFlexRegistered) {
+      btnComplete.classList.add('hidden');
+      btnRequest.classList.remove('hidden');
+    } else {
+      btnComplete.classList.remove('hidden');
+      btnRequest.classList.add('hidden');
+    }
+  }
+
+  window.setPayFlexState = function(registered) {
+    payFlexRegistered = registered;
+    var approvedEl = document.getElementById('payFlexApproved');
+    var notRegEl = document.getElementById('payFlexNotRegistered');
+    var btnApproved = document.getElementById('payFlexToggleApproved');
+    var btnNotReg = document.getElementById('payFlexToggleNotReg');
+    if (registered) {
+      approvedEl.classList.remove('hidden');
+      notRegEl.classList.add('hidden');
+      btnApproved.className = 'btn btn-sm btn-gold';
+      btnNotReg.className = 'btn btn-sm btn-outline';
+    } else {
+      approvedEl.classList.add('hidden');
+      notRegEl.classList.remove('hidden');
+      btnNotReg.className = 'btn btn-sm btn-gold';
+      btnApproved.className = 'btn btn-sm btn-outline';
+    }
+    updatePaymentFooterBtn();
+  };
+
+  // Financing Tabs
+  window.switchFinTab = function(btn, tabId) {
+    document.querySelectorAll('#view-financing .tab-btn').forEach(function(t) { t.classList.remove('active'); });
+    btn.classList.add('active');
+    ['finOverview', 'finTransactions', 'finRepayment', 'finStatements', 'finFundRequests'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden', id !== tabId);
+    });
+  };
+
+  // Signature Pad (U-8)
+  var hasSignature = false;
+  window.clearSignature = function() {
+    var canvas = document.getElementById('signaturePad');
+    if (canvas) { canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height); hasSignature = false; }
+  };
+  function initSignaturePad() {
+    var canvas = document.getElementById('signaturePad');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var drawing = false;
+    function getPos(e) {
+      var rect = canvas.getBoundingClientRect();
+      var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      var y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      return { x: x * (canvas.width / rect.width), y: y * (canvas.height / rect.height) };
+    }
+    function start(e) { drawing = true; var p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }
+    function move(e) { if (!drawing) return; var p = getPos(e); ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#1a1f36'; ctx.lineTo(p.x, p.y); ctx.stroke(); hasSignature = true; e.preventDefault(); }
+    function stop() { drawing = false; }
+    canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); canvas.addEventListener('mouseup', stop); canvas.addEventListener('mouseleave', stop);
+    canvas.addEventListener('touchstart', start, { passive: false }); canvas.addEventListener('touchmove', move, { passive: false }); canvas.addEventListener('touchend', stop);
+  }
+  setTimeout(initSignaturePad, 100);
+
+  // Document Tabs
+  // Document Filtering
+  var activeDocType = 'all';
+  window.switchDocTab = function(btn, type) {
+    document.querySelectorAll('#docTabs .tab-btn').forEach(function(t) { t.classList.remove('active'); });
+    btn.classList.add('active');
+    activeDocType = type;
+    filterDocs();
+  };
+  window.filterDocs = function() {
+    var tripVal = document.getElementById('docFilterTrip').value;
+    var passengerVal = document.getElementById('docFilterPassenger').value;
+    var dateVal = document.getElementById('docFilterDate').value;
+    var rows = document.querySelectorAll('#docTable tbody tr');
+    var now = new Date(2026, 1, 22);
+    var visibleCount = 0;
+    rows.forEach(function(row) {
+      var type = row.getAttribute('data-type');
+      var trip = row.getAttribute('data-trip');
+      var passenger = row.getAttribute('data-passenger');
+      var dateStr = row.getAttribute('data-date');
+      var show = true;
+      if (activeDocType !== 'all' && type !== activeDocType) show = false;
+      if (show && tripVal !== 'all' && trip !== tripVal) show = false;
+      if (show && passengerVal !== 'all' && passenger !== passengerVal) show = false;
+      if (show && dateVal !== 'all') {
+        var rowDate = new Date(dateStr);
+        var diffDays = Math.floor((now - rowDate) / (1000 * 60 * 60 * 24));
+        if (diffDays > parseInt(dateVal)) show = false;
+      }
+      row.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+    document.getElementById('docEmpty').classList.toggle('hidden', visibleCount > 0);
+    document.querySelector('#docTable').closest('.card').style.display = visibleCount > 0 ? '' : 'none';
+  };
+  window.resetDocFilters = function() {
+    document.getElementById('docFilterTrip').value = 'all';
+    document.getElementById('docFilterPassenger').value = 'all';
+    document.getElementById('docFilterDate').value = 'all';
+    activeDocType = 'all';
+    document.querySelectorAll('#docTabs .tab-btn').forEach(function(t, i) { t.classList.toggle('active', i === 0); });
+    filterDocs();
+  };
+
+  // Modals
+  window.openModal = function(id) { document.getElementById(id).classList.add('show'); };
+  window.openAddPassenger = function() {
+    document.getElementById('paxModalTitle').textContent = 'Add Passenger';
+    document.getElementById('paxSaveBtn').textContent = 'Save Passenger';
+    document.getElementById('paxFirstName').value = '';
+    document.getElementById('paxLastName').value = '';
+    document.getElementById('paxDob').value = '';
+    document.getElementById('paxCitizenship').value = 'United States';
+    document.getElementById('paxPassportExp').value = '';
+    openModal('addPassengerModal');
+  };
+  window.editPassenger = function(first, last, dob, citizenship, passportExp) {
+    document.getElementById('paxModalTitle').textContent = 'Edit Passenger';
+    document.getElementById('paxSaveBtn').textContent = 'Update Passenger';
+    document.getElementById('paxFirstName').value = first;
+    document.getElementById('paxLastName').value = last;
+    document.getElementById('paxDob').value = dob;
+    document.getElementById('paxCitizenship').value = citizenship;
+    document.getElementById('paxPassportExp').value = passportExp;
+    openModal('addPassengerModal');
+  };
+  window.closeModal = function(id) { document.getElementById(id).classList.remove('show'); };
+  document.querySelectorAll('.modal-overlay').forEach(function(overlay) { overlay.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('show'); }); });
+
+  // Notifications
+  window.toggleNotifications = function() { var p = document.getElementById('notifPanel'), b = document.getElementById('notifBackdrop'); var isOpen = p.classList.toggle('open'); b.classList.toggle('visible', isOpen); if (isOpen) document.getElementById('avatarDropdown').classList.remove('show'); };
+  window.closeNotifications = function() { document.getElementById('notifPanel').classList.remove('open'); document.getElementById('notifBackdrop').classList.remove('visible'); };
+
+  // Avatar Menu
+  window.toggleAvatarMenu = function(e) { if (e) e.stopPropagation(); var d = document.getElementById('avatarDropdown'); d.classList.toggle('show'); if (d.classList.contains('show')) closeNotifications(); };
+  window.closeMenus = function() { document.getElementById('avatarDropdown').classList.remove('show'); closeNotifications(); closeMobileSidebar(); };
+  document.addEventListener('click', function(e) {
+    var ab = document.querySelector('.avatar-btn'), dd = document.getElementById('avatarDropdown');
+    if (dd.classList.contains('show') && ab && !ab.contains(e.target) && !dd.contains(e.target)) dd.classList.remove('show');
+    var np = document.getElementById('notifPanel'), bb = document.querySelector('.notification-bell');
+    if (np.classList.contains('open') && bb && !bb.contains(e.target) && !np.contains(e.target)) closeNotifications();
+  });
+
+  // Mobile
+  window.toggleMobileMenu = function() { var s = document.getElementById('sidebar'), b = document.getElementById('sidebarBackdrop'); s.classList.toggle('mobile-open'); b.classList.toggle('visible', s.classList.contains('mobile-open')); };
+  window.closeMobileSidebar = function() { document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebarBackdrop').classList.remove('visible'); };
+
+  // Toast
+  window.showToast = function(message, type) {
+    type = type || 'success';
+    var c = document.getElementById('toastContainer'), t = document.createElement('div');
+    t.className = 'toast ' + type;
+    var icons = { success: '✓', warning: '⚠', error: '✕' };
+    t.innerHTML = '<span>' + (icons[type] || '●') + '</span> ' + message;
+    c.appendChild(t);
+    setTimeout(function() { t.style.opacity = '0'; t.style.transform = 'translateX(60px)'; t.style.transition = '0.3s ease'; setTimeout(function() { t.remove(); }, 300); }, 3500);
+  };
+
+  // Financing State Management
+  var isFinancingApproved = true;
+
+  window.setFinancingState = function(approved) {
+    isFinancingApproved = approved;
+    var approvedState = document.getElementById('finApprovedState');
+    var notRegState = document.getElementById('finNotRegisteredState');
+    var dashApproved = document.getElementById('dashFinApproved');
+    var dashNotReg = document.getElementById('dashFinNotRegistered');
+    var desc = document.getElementById('finPageDesc');
+    var btnApproved = document.getElementById('finToggleApproved');
+    var btnNotReg = document.getElementById('finToggleNotReg');
+
+    if (approved) {
+      approvedState.classList.remove('hidden');
+      notRegState.classList.add('hidden');
+      dashApproved.classList.remove('hidden');
+      dashNotReg.classList.add('hidden');
+      desc.textContent = 'Manage your financing account, fund requests, and repayment.';
+      btnApproved.className = 'btn btn-sm btn-gold';
+      btnNotReg.className = 'btn btn-sm btn-outline';
+    } else {
+      approvedState.classList.add('hidden');
+      notRegState.classList.remove('hidden');
+      dashApproved.classList.add('hidden');
+      dashNotReg.classList.remove('hidden');
+      desc.textContent = 'Get started with financing to fund your flights.';
+      btnNotReg.className = 'btn btn-sm btn-gold';
+      btnApproved.className = 'btn btn-sm btn-outline';
+    }
+  };
+
+  // Consumer Registration Flow
+  var currentRegStep = 1;
+  var alexTimer = null;
+
+  window.openFlexRegistrationFromApp = function() {
+    document.getElementById('appShell').classList.remove('active');
+    document.getElementById('consumerRegistrationView').style.display = 'block';
+    document.getElementById('alexProcessing').classList.add('hidden');
+    document.getElementById('alexApprovedMsg').classList.add('hidden');
+    document.getElementById('registrationForm').classList.remove('hidden');
+    currentRegStep = 1;
+    updateRegUI();
+    window.scrollTo(0, 0);
+  };
+
+  window.openInvitationFlow = function() {
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('consumerRegistrationView').style.display = 'block';
+    document.getElementById('alexProcessing').classList.remove('hidden');
+    document.getElementById('alexApprovedMsg').classList.add('hidden');
+    document.getElementById('registrationForm').classList.add('hidden');
+    document.getElementById('alexProgressFill').style.width = '0%';
+    document.getElementById('alexReviewBadge').className = 'badge badge-warning';
+    document.getElementById('alexReviewBadge').textContent = '⏳';
+    document.getElementById('alexReviewText').textContent = 'Under review...';
+    document.getElementById('alexDecisionBadge').className = 'badge badge-neutral';
+    document.getElementById('alexDecisionBadge').textContent = '—';
+    document.getElementById('alexDecisionText').textContent = 'Awaiting decision';
+    startAlexApproval();
+  };
+
+  function startAlexApproval() {
+    var fill = document.getElementById('alexProgressFill');
+    var elapsed = 0;
+    var duration = 10000;
+    if (alexTimer) clearInterval(alexTimer);
+    alexTimer = setInterval(function() {
+      elapsed += 500;
+      var pct = Math.min((elapsed / duration) * 100, 100);
+      fill.style.width = pct + '%';
+      if (elapsed >= 5000) {
+        document.getElementById('alexReviewBadge').className = 'badge badge-success';
+        document.getElementById('alexReviewBadge').textContent = '✓';
+        document.getElementById('alexReviewText').textContent = 'Review complete';
+        document.getElementById('alexDecisionBadge').className = 'badge badge-warning';
+        document.getElementById('alexDecisionBadge').textContent = '⏳';
+        document.getElementById('alexDecisionText').textContent = 'Making decision...';
+      }
+      if (elapsed >= duration) {
+        clearInterval(alexTimer);
+        alexTimer = null;
+        document.getElementById('alexDecisionBadge').className = 'badge badge-success';
+        document.getElementById('alexDecisionBadge').textContent = '✓';
+        document.getElementById('alexDecisionText').textContent = 'Approved!';
+        setTimeout(function() {
+          document.getElementById('alexProcessing').classList.add('hidden');
+          document.getElementById('alexApprovedMsg').classList.remove('hidden');
+          setTimeout(function() {
+            document.getElementById('alexApprovedMsg').classList.add('hidden');
+            document.getElementById('registrationForm').classList.remove('hidden');
+            currentRegStep = 1;
+            updateRegUI();
+          }, 2000);
+        }, 1000);
+      }
+    }, 500);
+  }
+
+  window.regStepNext = function(step) {
+    currentRegStep = step;
+    updateRegUI();
+    window.scrollTo(0, 0);
+  };
+
+  function updateRegUI() {
+    for (var i = 1; i <= 4; i++) {
+      var stepEl = document.getElementById('regStep' + i);
+      if (stepEl) stepEl.classList.toggle('hidden', i !== currentRegStep);
+      var progStep = document.querySelector('.reg-step[data-rstep="' + i + '"]');
+      if (progStep) {
+        progStep.classList.remove('active', 'completed');
+        if (i === currentRegStep) progStep.classList.add('active');
+        else if (i < currentRegStep) progStep.classList.add('completed');
+      }
+    }
+    document.querySelectorAll('.reg-step-line').forEach(function(line, idx) {
+      line.classList.toggle('completed', idx < currentRegStep - 1);
+    });
+  }
+
+  // Financing Application 3-Step Wizard
+  window.finApplyStepNav = function(step) {
+    for (var i = 1; i <= 3; i++) {
+      var el = document.getElementById('finApplyStep' + i);
+      if (el) el.classList.toggle('hidden', i !== step);
+    }
+    window.scrollTo(0, 0);
+  };
+
+  window.simulateFinPlaidConnect = function() {
+    showToast('Connecting to Plaid...', 'success');
+    setTimeout(function() {
+      document.getElementById('finPlaidConnectBtn').classList.add('hidden');
+      document.getElementById('finPlaidConnected').classList.remove('hidden');
+      showToast('Bank account connected and verified!', 'success');
+    }, 1500);
+  };
+
+  window.simulateFinFileUpload = function(dropzone) {
+    showToast('File uploaded successfully.', 'success');
+    dropzone.classList.add('uploaded');
+    dropzone.innerHTML = '<div class="flex items-center gap-md" style="justify-content: center;"><span style="font-size: 1.25rem; color: var(--success);">✓</span><span class="font-medium">File uploaded</span></div>';
+    var counter = dropzone.nextElementSibling;
+    if (counter) counter.textContent = '1 of 12';
+  };
+
+  window.simulatePlaidConnect = function() {
+    showToast('Connecting to Plaid...', 'success');
+    setTimeout(function() {
+      document.getElementById('plaidWidget').classList.add('hidden');
+      document.getElementById('plaidConnected').classList.remove('hidden');
+      var btn = document.getElementById('regStep3Btn');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      showToast('Bank account connected and identity verified!', 'success');
+    }, 1500);
+  };
+
+  window.otpInputHandler = function(el, idx) {
+    if (el.value.length === 1 && idx < 5) {
+      document.getElementById('otp' + (idx + 1)).focus();
+    }
+  };
+
+  window.verifyOTPAndComplete = function() {
+    showToast('Phone verified! Completing registration...', 'success');
+    setTimeout(function() {
+      document.getElementById('consumerRegistrationView').style.display = 'none';
+      document.getElementById('appShell').classList.add('active');
+      document.getElementById('clientNav').classList.remove('hidden');
+      document.getElementById('brokerNav').classList.add('hidden');
+      document.getElementById('topNewTrip').style.display = '';
+      document.getElementById('avatarInitials').textContent = 'JW';
+      document.getElementById('avatarNameText').textContent = 'James W.';
+      navigate('dashboard');
+      showToast('Welcome to ETA Jets! Your account is ready.', 'success');
+    }, 1500);
+  };
+
+  window.showAlreadyRegistered = function() {
+    document.getElementById('loginView').style.display = 'none';
+    var el = document.getElementById('alreadyRegisteredView');
+    el.classList.remove('hidden');
+    el.style.display = 'flex';
+  };
+
+  window.showLoginFromRegistered = function() {
+    var el = document.getElementById('alreadyRegisteredView');
+    el.classList.add('hidden');
+    el.style.display = 'none';
+    document.getElementById('loginView').style.display = 'flex';
+  };
+
+  // Expiry Timer
+  var expiryMinutes = 12 * 60 + 43;
+  setInterval(function() { if (expiryMinutes > 0) expiryMinutes--; var el = document.getElementById('expiryTimer'); if (el) el.textContent = Math.floor(expiryMinutes / 60) + 'h ' + String(expiryMinutes % 60).padStart(2, '0') + 'm'; }, 60000);
+
+  // Escape key
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { document.querySelectorAll('.modal-overlay.show').forEach(function(m) { m.classList.remove('show'); }); closeNotifications(); document.getElementById('avatarDropdown').classList.remove('show'); } });
+})();
+</script>
+</body>
+</html>
